@@ -1,0 +1,540 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JOOLAB | Interactive Physics Laboratory</title><style>
+:root{--bg:#081224;--panel:#111f36;--line:#263955;--ink:#eef5ff;--muted:#9eb0ca;--accent:#6bd7ff;--violet:#a48cff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Noto Sans KR',sans-serif}header{position:sticky;top:0;z-index:5;background:#091629ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}nav{max-width:1150px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}a{color:inherit;text-decoration:none}.logo{font-weight:850;font-size:20px}.logo span{color:var(--accent)}nav .links{display:flex;gap:20px;color:var(--muted);font-size:14px}.hero{background:radial-gradient(ellipse at 78% 22%,#30488a99,transparent 55%),radial-gradient(ellipse at 10% 65%,#183f65,transparent 50%),#0b1830;padding:95px 22px 80px;text-align:center;border-bottom:1px solid var(--line)}.eyebrow{display:inline-block;padding:7px 15px;border:1px solid #49759b;border-radius:50px;color:#9ce6ff;font-size:12px;letter-spacing:1.4px}.hero h1{font-size:clamp(34px,6vw,64px);margin:24px 0 16px;line-height:1.2}.hero h1 em{font-style:normal;background:linear-gradient(90deg,#7ce2ff,#b59cff);color:transparent;background-clip:text}.hero p{color:#bed0e5;line-height:1.9}.btn{background:linear-gradient(110deg,#4ebbe9,#8b77eb);border:0;border-radius:10px;padding:12px 18px;color:white;font-weight:750;cursor:pointer}.ghost{background:#21334e;border:1px solid #3b5271}.hero .actions{margin-top:30px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.wrap{max-width:1150px;margin:auto;padding:65px 22px}.section-title{font-size:28px;margin:0 0 8px}.subtitle{color:var(--muted);margin:0 0 28px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}.filter{background:#172840;color:#c5d4e9;border:1px solid #314663;padding:9px 16px;border-radius:50px;cursor:pointer}.filter.active{background:#35658a;color:white;border-color:#6bd7ff}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-4px);border-color:#64cfff}.art{height:165px;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(135deg,#142a4c,#243f70);font-size:65px}.art small{position:absolute;right:13px;top:12px;background:#0b1937a8;border:1px solid #466188;border-radius:20px;padding:5px 10px;font-size:11px;color:#c6e9ff}.card-body{padding:21px}.card h3{margin:0 0 9px}.card p{font-size:14px;color:var(--muted);min-height:43px;line-height:1.6}.card button{width:100%;margin-top:13px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{background:#101e34;border:1px solid var(--line);padding:24px;border-radius:15px}.feature strong{display:block;margin:12px 0}.feature p{color:var(--muted);font-size:14px;line-height:1.7}footer{border-top:1px solid var(--line);padding:30px 22px;text-align:center;color:var(--muted);font-size:13px}.modal{position:fixed;inset:0;background:#020816d9;z-index:10;display:none;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.dialog{width:min(1100px,100%);max-height:96vh;overflow:auto;background:#101e33;border:1px solid #456182;border-radius:16px;padding:22px}.dialog-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.dialog h2{margin:0;font-size:23px}.close{font-size:24px;background:transparent;color:white;border:0;cursor:pointer}.sim-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px}.stage{background:#071329;border:1px solid #304563;border-radius:12px;padding:8px}.stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}.controls{background:#172942;padding:17px;border-radius:12px}.controls label{display:block;color:#d9e6f6;font-size:13px;margin:12px 0 6px}.controls input[type=range]{width:100%;accent-color:#69d7ff}.readout{font-size:13px;color:#b6cce4;line-height:1.8}.readout b{color:#fff}.control-buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}.control-buttons button{flex:1;padding:10px 8px}.note{color:#a6b9d2;font-size:12px;line-height:1.7}.pill{display:inline-block;border:1px solid #486b88;color:#a4dcff;padding:5px 9px;border-radius:20px;font-size:12px}.hidden{display:none!important}@media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.sim-layout{grid-template-columns:1fr}.features{grid-template-columns:1fr}nav .links{gap:9px;font-size:12px}}@media(max-width:530px){.cards{grid-template-columns:1fr}.hero{padding:65px 20px}.dialog{padding:12px}.dialog h2{font-size:18px}}
+
+/* JOOLAB pastel playground theme */
+:root{--bg:#fff9f5;--panel:#ffffff;--line:#eadfea;--ink:#403b57;--muted:#77718d;--accent:#fa79ad;--violet:#9784ee}
+body{background:radial-gradient(circle at 9% 23%,#ffe7f2 0,transparent 27%),radial-gradient(circle at 91% 60%,#e3f7ff 0,transparent 29%),#fff9f5;color:var(--ink)}
+header{background:#ffffffed;box-shadow:0 3px 18px #ac91b51a;border-color:#f0dce8}
+.logo{color:#63529d}.logo span{color:#ef6b9f}nav .links{color:#766b8c}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 15% 30%,#fff6bd 0,transparent 26%),radial-gradient(circle at 82% 30%,#d8f3ff 0,transparent 31%),linear-gradient(120deg,#ffe1ef,#e8e4ff 56%,#dcf8ee);border-color:#eadfea;padding-top:100px;padding-bottom:90px}
+.hero::before{content:'☁️  ✨  🌸';position:absolute;left:5%;top:17%;font-size:36px;opacity:.7;transform:rotate(-9deg);pointer-events:none}
+.hero::after{content:'🌈  ⭐  ☁️';position:absolute;right:5%;bottom:12%;font-size:35px;opacity:.7;transform:rotate(8deg);pointer-events:none}
+.hero h1{color:#51446e}.hero h1 em{background:linear-gradient(100deg,#ed639a,#8b7eea);background-clip:text;color:transparent}.hero p{color:#6c6381}
+.eyebrow{background:#ffffffa8;border-color:#f3b6d2;color:#ae528b;font-weight:700}
+.btn{background:linear-gradient(115deg,#f47eac,#a38cf2);color:white;border-radius:15px;box-shadow:0 5px 13px #dd91bd3a}
+.btn:hover{filter:brightness(1.04)}.ghost{background:#ffffffa8;border:1px solid #d8c6ea;color:#695687;box-shadow:none}
+.section-title{color:#51446e}.subtitle{color:#77718d}
+.filter{background:#fff;color:#746b8d;border-color:#e8d9ed}.filter.active{background:#ffe3ef;color:#a8437b;border-color:#f7a4c9}
+.card{box-shadow:0 8px 25px #bd9ab41c;border-color:#f0e3ee;border-radius:22px}.card:hover{border-color:#f4a1c8;box-shadow:0 14px 28px #bd9ab435}.card h3{color:#51446e}.card p{color:#77718d}
+.art{background:linear-gradient(135deg,#ffe2ef,#e6e4ff 55%,#d9f5ff)}
+.card:nth-child(3n+2) .art{background:linear-gradient(135deg,#dcf5ff,#e5f9e8)}
+.card:nth-child(3n) .art{background:linear-gradient(135deg,#fff1cb,#ffe1e9)}
+.art small{background:#ffffffd9;color:#88628e;border:1px solid #f1d5e9}
+.feature{background:#fff;border-color:#f0e3ee;border-radius:20px;box-shadow:0 5px 20px #bd9ab414}.feature p{color:#77718d}
+footer{background:#fff;border-color:#f0e3ee;color:#8d829b}
+.modal{background:#39304ca8}.dialog{background:#fffafc;border-color:#e5d4e9;box-shadow:0 15px 60px #30234145}.dialog h2{color:#51446e}.close{color:#655678}
+.stage{background:#101d36;border-color:#e6dce9}.controls{background:#f4effa}.controls label{color:#564b6f}.controls input[type=range]{accent-color:#e77dac}.readout{color:#6e6383}.readout b{color:#55446f}.note{color:#786e8b}.pill{border-color:#d8bce5;color:#9b62a3}
+@media(max-width:530px){.hero::before,.hero::after{font-size:21px;opacity:.6}.hero::before{left:1%;top:8%}.hero::after{right:1%;bottom:5%}}
+
+/* JOOLAB history explorer */
+.history-person-row{display:flex;align-items:center;gap:12px;margin:10px 0}.history-portrait{width:76px;height:88px;object-fit:cover;object-position:center top;border-radius:13px;background:#eee5fa;border:2px solid #e6d7f5;flex-shrink:0}.history-avatar{width:76px;height:88px;border-radius:13px;background:linear-gradient(135deg,#eee3ff,#ffdfeb);display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0}.history-photo-note{font-size:12px;color:#75658c;line-height:1.5;margin-top:12px}
+
+#historyPage{color:#493f65}.history-intro{background:linear-gradient(115deg,#ffe5f2,#e5e7ff,#dffaf4);border-radius:20px;padding:24px;margin-bottom:20px}.history-intro h3{margin:0 0 8px;font-size:25px}.history-intro p{margin:0;line-height:1.7}.history-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.history-tabs button{border:1px solid #d9c6e8;background:#fff;border-radius:30px;padding:10px 14px;color:#64547b;cursor:pointer;font-weight:700}.history-tabs button.selected{background:#8065c4;color:#fff}.history-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.history-item{background:#fff;border:1px solid #eadfee;border-radius:17px;padding:18px;box-shadow:0 3px 15px #8a75aa12}.history-item .date{font-size:12px;color:#8960b8;font-weight:800}.history-item h4{font-size:17px;margin:8px 0}.history-item p{line-height:1.65;font-size:14px;color:#655b73}.history-item .person{font-size:13px;color:#9265a4;font-weight:700}.history-quiz{background:#f4f0ff;border:1px solid #ddd0f4;padding:18px;border-radius:18px;margin-top:20px}.history-quiz button{display:block;text-align:left;width:100%;margin:7px 0;padding:12px;border:1px solid #d4c4eb;background:white;color:#4b4162;border-radius:12px;cursor:pointer}.history-quiz button:disabled{opacity:.75;cursor:default}.history-feedback{font-weight:700;min-height:22px}.history-quiz .next{background:#8264c5;color:#fff;text-align:center}.history-counter{font-size:13px;color:#77668c}@media(max-width:650px){.history-grid{grid-template-columns:1fr}.history-intro{padding:16px}}
+</style></head><body><header><nav><a class="logo" href="#home">⚛ <span>JOO</span>LAB</a><div class="links"><a href="#simulators">시뮬레이터</a><a href="#about">소개</a><a href="#guide">이용 안내</a></div></nav></header><section class="hero" id="home"><span class="eyebrow">INTERACTIVE PHYSICS LEARNING</span><h1>물리학을 <em>직접 움직여</em> 보세요</h1><p>눈으로 관찰하고, 변수를 바꾸고, 원리를 발견하는<br>고등학교 물리 탐구를 위한 온라인 실험실</p><div class="actions"><a class="btn" href="#simulators">실험 시작하기 ↓</a><a class="btn ghost" href="#about">사이트 소개</a></div></section><main><section class="wrap" id="simulators"><h2 class="section-title">🔬 물리 시뮬레이터</h2><p class="subtitle">각 실험을 클릭하면 실제로 조작할 수 있는 시뮬레이터가 열립니다.</p><div class="filters"><button class="filter active" data-filter="all">전체</button><button class="filter" data-filter="mechanics">역학</button><button class="filter" data-filter="wave">파동</button><button class="filter" data-filter="electric">전자기</button><button class="filter" data-filter="history">물리학사</button></div><div class="cards"><article class="card" data-cat="mechanics"><div class="art">🏀<small>역학</small></div><div class="card-body"><h3>포물선 운동</h3><p>초기 속력과 발사 각도를 조절하고 운동 궤적을 관찰합니다.</p><button class="btn" data-open="projectile">실험 실행 →</button></div></article><article class="card" data-cat="mechanics"><div class="art">🍎<small>역학</small></div><div class="card-body"><h3>자유낙하 · 에너지 보존</h3><p>낙하 높이와 물체의 질량을 직접 설정하고 여러 물체의 속력·시간 그래프와 역학적 에너지를 비교합니다.</p><button class="btn" data-open="freefall">실험 실행 →</button></div></article><article class="card" data-cat="mechanics"><div class="art">🥚<small>역학 · 충격량</small></div><div class="card-body"><h3>운동량과 충격량 · 계란 낙하</h3><p>같은 높이에서 방석과 시멘트에 계란을 떨어뜨리고 운동량 변화·충격력 그래프를 비교합니다.</p><button class="btn" data-open="impact">실험 실행 →</button></div></article><article class="card" data-cat="wave"><div class="art">〰️<small>파동</small></div><div class="card-body"><h3>고정단·자유단 반사</h3><p>끝점의 운동과 반사파의 위상 변화를 비교합니다.</p><button class="btn" data-open="reflection">실험 실행 →</button></div></article><article class="card" data-cat="mechanics"><div class="art">🕰️<small>역학</small></div><div class="card-body"><h3>단진자 운동</h3><p>줄 길이와 중력가속도를 바꾸며 진동 주기를 확인합니다.</p><button class="btn" data-open="pendulum">실험 실행 →</button></div></article><article class="card" data-cat="wave"><div class="art">🌊<small>파동</small></div><div class="card-body"><h3>진행파의 중첩</h3><p>두 파동의 합성으로 보강·상쇄 간섭을 관찰합니다.</p><button class="btn" data-open="superposition">실험 실행 →</button></div></article><article class="card" data-cat="electric"><div class="art">🧲<small>전자기</small></div><div class="card-body"><h3>전자기 유도</h3><p>자기선속 변화에 따른 유도 전류의 크기를 계산하고 조건별로 비교합니다.</p><button class="btn" data-open="induction">실험 실행 →</button></div></article><article class="card" data-cat="mechanics"><div class="art">🪀<small>역학</small></div><div class="card-body"><h3>용수철 진동</h3><p>수평·수직 용수철의 진동과 진폭을 바꾸어도 주기가 일정함을 비교합니다.</p><button class="btn" data-open="spring">실험 실행 →</button></div></article><article class="card" data-cat="wave"><div class="art">🌐<small>파동</small></div><div class="card-body"><h3>물결파 간섭</h3><p>두 점파원의 위상차를 바꾸고 보강·상쇄 간섭선을 표시합니다.</p><button class="btn" data-open="water">실험 실행 →</button></div></article><article class="card" data-cat="electric"><div class="art">🔌<small>전자기·회로</small></div><div class="card-body"><h3>NPN 트랜지스터 스위칭</h3><p>베이스 전압과 저항을 바꾸어 컬렉터 전류, 포화 상태와 LED 점등을 관찰합니다.</p><button class="btn" data-open="transistor">실험 실행 →</button></div></article><article class="card" data-cat="wave"><div class="art">🎻<small>파동</small></div><div class="card-body"><h3>정상파 실험</h3><p>현의 진동, 양끝 열린 개관, 한쪽 닫힌 폐관의 정상파를 비교합니다.</p><button class="btn" data-open="standing">실험 실행 →</button></div></article><article class="card" data-cat="wave"><div class="art">🌈<small>파동·광학</small></div><div class="card-body"><h3>빛의 간섭과 회절</h3><p>슬릿 1~8개, 슬릿 폭·간격·파장을 바꾸고 스크린 무늬와 회절 포락선을 비교합니다.</p><button class="btn" data-open="light">실험 실행 →</button></div></article><article class="card" data-cat="wave"><div class="art">🎺<small>파동·소리</small></div><div class="card-body"><h3>기주공명 · 소리 높낮이</h3><p>물기둥 높이와 진동수를 바꾸어 공명 위치를 찾고 실제 소리의 높낮이를 들어봅니다.</p><button class="btn" data-open="aircolumn">실험 실행 →</button></div></article><article class="card" data-cat="history"><div class="art">📜<small>물리학사</small></div><div class="card-body"><h3>시간 여행! 물리학의 역사</h3><p>고대 자연철학부터 현대 양자물리까지, 과학자들의 발견을 연대표와 퀴즈로 탐험합니다.</p><button class="btn" data-open="history">탐험 시작 →</button></div></article></div></section><section class="wrap" id="about"><h2 class="section-title">✨ 이 사이트의 특징</h2><p class="subtitle">수업과 자기주도 탐구에 활용할 수 있도록 구성했습니다.</p><div class="features"><div class="feature">🎛️<strong>변수 직접 조절</strong><p>각도, 속력, 진폭, 주기 등 실험 조건을 바꿔 물리량의 관계를 비교할 수 있습니다.</p></div><div class="feature">📈<strong>실시간 시각화</strong><p>애니메이션과 수치 표시를 통해 추상적인 물리 개념을 눈으로 확인합니다.</p></div><div class="feature">📱<strong>기기 제약 최소화</strong><p>별도 설치 없이 HTML 파일 하나로 PC와 스마트폰 브라우저에서 사용할 수 있습니다.</p></div></div></section><section class="wrap" id="guide"><h2 class="section-title">📘 이용 안내</h2><p class="subtitle">실험 선택 → 슬라이더 조절 → 재생 및 일시정지 → 관찰 결과 비교. 이상적인 물리 모형을 사용하며 별도 안내가 없는 경우 마찰과 공기 저항은 무시합니다.</p></section></main><footer>© 2026 JOOLAB · 인터랙티브 물리 교육 웹앱 · HTML 단일 파일</footer><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog"><div class="dialog-top"><h2 id="modalTitle">실험</h2><button class="close" id="close" aria-label="닫기">✕</button></div><div class="sim-layout" id="simulationLayout"><div class="stage"><canvas id="canvas" width="900" height="510"></canvas></div><aside class="controls"><span class="pill" id="modelName">이상적인 물리 모형</span><div id="sliders"></div><div class="control-buttons"><button class="btn" id="play">⏸ 일시정지</button><button class="btn ghost" id="reset">↺ 초기화</button><button class="btn ghost" id="audioToggle" style="display:none">🔊 소리 재생</button></div><hr style="border:0;border-top:1px solid #39516e;margin:18px 0"><div class="readout" id="readout"></div><p class="note" id="explain"></p></aside></div><div id="historyPage" class="hidden"></div></div></div><script>
+const $=s=>document.querySelector(s),canvas=$('#canvas'),ctx=canvas.getContext('2d');let mode='projectile',t=0,playing=true,last=0,vals={},magnetX=330,magnetDragging=false,magnetVelocity=0,magnetLastX=330,magnetLastTime=0,magnetManualUntil=0,freefallObjects=[],freefallId=0,freefallSelected=0,configs={impact:{title:'운동량과 충격량 — 방석 vs 시멘트',controls:[['height','낙하 높이',0.5,8,2,'m'],['mass','계란 질량',0.03,0.12,0.06,'kg'],['cushionTime','방석 충돌 시간',0.1,0.6,0.3,'s'],['concreteTime','시멘트 충돌 시간',0.01,0.08,0.02,'s'],['breakForce','파손 기준 최대 접촉력',5,100,25,'N']],note:'두 계란은 같은 높이에서 정지 상태로 놓습니다. 공기 저항·반발은 무시하고 모두 정지한다고 가정합니다. 충돌 중 순힘의 시간적 적분(충격량)은 두 계란에서 동일하며, 충돌 시간이 짧은 시멘트의 최대 힘이 더 큽니다. 파손은 임의의 힘 임계값으로 판정하는 교육용 근사입니다. 힘 그래프는 운동량 변화와 정확히 연결되는 순힘(바닥 접촉력−중력)을 표시합니다.'},freefall:{title:'자유낙하 — 높이·속력·에너지 비교',controls:[['height','낙하 시작 높이',1,100,30,'m'],['gravity','중력가속도',1,20,9.8,'m/s²']],note:'공기 저항이 없는 이상적인 자유낙하입니다. 같은 높이에서 정지 상태로 놓으면 질량과 관계없이 동시에 도착합니다. 지면을 위치에너지의 기준으로 삼으며 Eₚ=mgh, Eₖ=½mv², E=Eₚ+Eₖ입니다.'},projectile:{title:'포물선 운동',controls:[['speed','초기 속력',5,40,20,'m/s'],['angle','발사 각도',5,85,45,'°'],['gravity','중력가속도',1,20,9.8,'m/s²']],note:'발사 높이와 착지 높이가 같으며 공기 저항은 무시합니다.'},reflection:{title:'고정단·자유단 반사',controls:[['amp','진폭',10,70,35,'px'],['width','펄스 폭',25,110,60,'px'],['waveSpeed','파동 속력',60,230,130,'px/s']],note:'고정단에서는 변위가 0, 자유단에서는 끝점의 기울기가 0입니다. 자유단 끝점은 움직입니다.'},pendulum:{title:'단진자 운동',controls:[['length','줄 길이',0.5,3,1.5,'m'],['theta','초기 각도',5,40,20,'°'],['gravity','중력가속도',1,20,9.8,'m/s²']],note:'작은 각도에서 주기 T≈2π√(L/g)가 성립합니다. 애니메이션은 이상적인 단진자를 나타냅니다.'},superposition:{title:'진행파의 중첩',controls:[['amp','파동 진폭',10,65,35,'px'],['wavelength','파장',60,250,145,'px'],['phase','위상차',0,360,0,'°']],note:'같은 진폭과 파장, 같은 방향으로 진행하는 두 사인파를 중첩합니다.'},induction:{title:'전자기 유도 — 전류 크기 비교',controls:[['speed','자기장 변화 속도',0.2,3,1,'배'],['turns','코일 감은 수 N',1,100,40,'회'],['strength','자기장 최대 세기 B₀',0.1,2,0.8,'T'],['area','코일 면적 A',10,200,80,'cm²'],['resistance','회로 저항 R',1,100,20,'Ω'],['compare','비교 실험 표시 (0=끔, 1=켬)',0,1,1,'']],note:'▶ 재생을 누르면 자석이 자동 왕복 운동합니다. ⏸ 일시정지 상태에서는 자석을 마우스 또는 손가락으로 좌우로 끌 수 있습니다. 자석의 위치와 이동 속도에 따른 코일의 자기선속 변화율로 전류를 계산합니다. 자석이 멈추면 유도 전류는 0입니다. 자석·코일은 단순화된 근사 모형이며 코일 자체 인덕턴스는 무시합니다.'},water:{title:'물결파 간섭',controls:[['wavelength','파장',20,100,48,'px'],['separation','파원 사이 거리',40,260,145,'px'],['frequency','진동수',0.3,3,1.2,'Hz'],['phase','두 파원의 위상차',0,360,0,'°'],['contrast','파동 대비',20,100,75,'%'],['showConstructive','보강 간섭선 표시 (0=끔, 1=켬)',0,1,1,''],['showDestructive','상쇄 간섭선 표시 (0=끔, 1=켬)',0,1,1,'']],note:'두 점파원의 위상차 Δφ를 0~360°로 조절할 수 있습니다. 0°는 동위상, 180°는 반대 위상이며, 위상차에 따라 보강·상쇄 간섭 위치가 바뀝니다. 화면 색은 순간 수면 변위를 나타냅니다. 노란 실선은 보강 간섭선, 분홍 점선은 상쇄 간섭선입니다. 선은 두 파원까지의 경로차와 초기 위상차를 반영한 시간 평균 진폭의 극대·극소 위치입니다.'},light:{title:'빛의 간섭과 회절',controls:[['slits','슬릿 개수',1,8,2,'개'],['lambda','빛의 파장',380,750,550,'nm'],['spacing','슬릿 간격',0.15,1.5,0.5,'mm'],['width','슬릿 폭',0.02,0.3,0.1,'mm'],['distance','스크린 거리',0.5,3,1.5,'m'],['diffraction','회절 포락선 적용 (0=끔, 1=켬)',0,1,1,'']],note:'프라운호퍼 원거리 회절 근사. 유한 폭 직사각형 슬릿 N개의 간섭·회절 세기 I/I₀ = sinc²(β)·[sin(Nα)/(N sin α)]²를 사용합니다. 1개 슬릿에서는 회절무늬만 나타납니다.'},transistor:{title:'NPN 트랜지스터 스위칭 실험',controls:[['vin','입력 전압 Vin',0,5,0,'V'],['vcc','전원 전압 Vcc',3,12,9,'V'],['rb','베이스 저항 Rb',1,100,22,'kΩ'],['rc','컬렉터 저항 Rc',0.2,5,1,'kΩ'],['beta','전류 증폭률 β',30,200,100,'']],note:'NPN 공통 이미터 스위치의 단순화 DC 모형입니다. VBE≈0.7 V, 포화 시 VCE≈0.2 V로 가정하며, 컬렉터 부하는 저항과 상태 표시용 램프로 나타냅니다. 실제 소자의 β와 포화 조건은 달라질 수 있습니다.'},standing:{title:'정상파 실험 — 현·개관·폐관',controls:[['system','실험 종류 (0=현, 1=개관, 2=폐관)',0,2,0,''],['length','현·관의 길이',0.5,3,1.2,'m'],['waveSpeed','파동 속력',100,400,340,'m/s'],['boundary','경계 조건 (0=양끝 고정, 1=왼쪽 고정·오른쪽 자유)',0,1,0,''],['harmonic','진동 모드 번호',1,6,2,''],['amplitude','최대 진폭',10,85,55,'px'],['frequency','진동수',0.2,3,1,'Hz'],['components','입사파·반사파 표시 (0=끔, 1=켬)',0,1,1,''],['markers','마디·배 표시 (0=끔, 1=켬)',0,1,1,'']],note:'현은 횡파의 변위를, 개관·폐관은 공기 입자의 종방향 변위를 나타냅니다. 개관 양끝은 변위의 배, 폐관의 닫힌 끝은 변위의 마디입니다. 공기 압력의 마디·배는 변위와 반대입니다. 고유진동수는 길이와 파동 속력으로 계산하며 진동수 슬라이더는 애니메이션 속도에만 적용됩니다.'},aircolumn:{title:'기주공명 실험 · 실제 소리 듣기',controls:[['length','공기 기둥 길이',0.1,1.2,0.43,'m'],['frequency','소리 진동수',100,1200,200,'Hz'],['soundSpeed','소리 속력',320,360,340,'m/s'],['damping','공명 폭 (감쇠)',0.02,0.20,0.07,''],['volume','소리 크기',0,100,25,'%']],note:'한쪽은 물로 막히고 다른 쪽은 열린 기주공명관입니다. 공명 조건 L=(2n−1)λ/4 (끝 보정 무시). 진동수를 올리면 실제 출력되는 소리의 음높이가 올라갑니다. 소리는 버튼을 눌러야 재생됩니다. 공명 시 소리의 크기가 커지는 효과도 단순화하여 반영합니다. 청력을 위해 낮은 음량부터 시작하세요.'},spring:{title:'용수철 진동 — 수평·수직 비교',controls:[['orientation','실험 방향 (0=수평, 1=수직)',0,1,0,''],['mass','추의 질량',0.5,5,2,'kg'],['k','용수철 상수',5,80,25,'N/m'],['amp','평형점 기준 진폭',0.1,1.5,0.5,'m'],['gravity','중력가속도',1,20,9.8,'m/s²'],['energy','에너지 막대 표시 (0=끔, 1=켬)',0,1,1,''],['compare','진폭별 주기 비교 (0=끔, 1=켬)',0,1,1,''],['amp2','비교 진폭 B',0.1,1.5,1.1,'m']],note:'이상적인 용수철(감쇠·마찰 없음)입니다. 수평·수직 모두 T=2π√(m/k)이며, 수직 방향에서는 중력이 평형점을 mg/k만큼 이동시키지만 주기를 바꾸지 않습니다. 수직 변위는 평형점을 기준으로 측정합니다. 진폭별 주기 비교를 켜면 두 진폭의 변위-시간 그래프와 동일한 주기를 함께 표시합니다.'}};
+function openSim(m){if(m==='history'){openHistory();return;}$('#historyPage').classList.add('hidden');$('#simulationLayout').classList.remove('hidden');stopTone();mode=m;t=0;playing=true;magnetX=330;magnetVelocity=0;magnetDragging=false;window.inductionHistory=[];if(m==='freefall'){freefallObjects=[];freefallId=0;freefallSelected=0;}$('#play').textContent='⏸ 일시정지';const c=configs[m];$('#modalTitle').textContent=c.title;$('#explain').textContent=c.note;$('#modelName').textContent=m==='induction'?'패러데이 법칙·옴의 법칙 모형':m==='light'?'원거리 간섭·회절 모형':'이상적인 물리 모형';vals={};$('#sliders').innerHTML='';c.controls.forEach(([key,label,min,max,def,unit])=>{vals[key]=def;const el=document.createElement('div');el.innerHTML=`<label for="s-${key}">${label}: <b id="v-${key}">${def}</b> ${unit}</label><input id="s-${key}" type="range" min="${min}" max="${max}" step="${Number.isInteger(def)?(min%1===0?1:0.1):0.1}" value="${def}">`;$('#sliders').append(el);el.querySelector('input').addEventListener('input',e=>{vals[key]=+e.target.value;el.querySelector('b').textContent=vals[key];t=0;draw()})});if(m==='freefall')setupFreefall();$('#modal').classList.add('show');const audioBtn=$('#audioToggle');audioBtn.style.display=m==='aircolumn'?'inline-flex':'none';audioBtn.textContent='🔊 소리 재생';draw()}
+function line(points,color,width=3,dash=[]){ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.setLineDash([])}function circle(x,y,r,color){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()}function text(s,x,y,color='#d8e9ff',size=16){ctx.fillStyle=color;ctx.font=`${size}px system-ui`;ctx.fillText(s,x,y)}function background(){let g=ctx.createLinearGradient(0,0,0,510);g.addColorStop(0,'#10274a');g.addColorStop(1,'#08172b');ctx.fillStyle=g;ctx.fillRect(0,0,900,510);ctx.strokeStyle='#ffffff10';ctx.lineWidth=1;for(let x=0;x<=900;x+=50){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,510);ctx.stroke()}for(let y=0;y<=510;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(900,y);ctx.stroke()}}
+function projectile(){let {speed:v,angle:a,gravity:g}=vals,rad=a*Math.PI/180,vx=v*Math.cos(rad),vy=v*Math.sin(rad),flight=2*vy/g,range=vx*flight,height=vy*vy/(2*g),scale=Math.min(730/Math.max(range,1),330/Math.max(height,1),15),X=85,Y=420,now=Math.min(t%Math.max(flight+0.9,.1),flight);line([[45,Y],[860,Y]],'#86c99a',4);let pts=[];for(let i=0;i<=100;i++){let ti=flight*i/100;pts.push([X+vx*ti*scale,Y-(vy*ti-.5*g*ti*ti)*scale])}line(pts,'#6edcff',3,[7,5]);let x=X+vx*now*scale,y=Y-(vy*now-.5*g*now*now)*scale;circle(x,y,12,'#ffcc69');line([[x,y],[x+vx*2,y]],'#7ee9ff',3);line([[x,y],[x,y-(vy-g*now)*2]],'#ffa9c0',3);text('수평 속도 →',650,45,'#7ee9ff');text('수직 속도 ↕',650,73,'#ffa9c0');$('#readout').innerHTML=`비행 시간 <b>${flight.toFixed(2)} s</b><br>최대 높이 <b>${height.toFixed(2)} m</b><br>수평 도달 거리 <b>${range.toFixed(2)} m</b><br>경과 시간 <b>${now.toFixed(2)} s</b>`}
+function reflection(){let {amp:A,width:w,waveSpeed:s}=vals;const left=70,right=810,center1=145,center2=365,elapsed=t%((right-left+5*w)/s+1.5),xc=left-2*w+s*elapsed;function gauss(d){return Math.exp(-.5*(d/w)**2)}for(let j=0;j<2;j++){let cy=j?center2:center1,sign=j?1:-1;line([[left,cy],[right,cy]],'#60758e',2,[6,6]);let incident=[],reflected=[],sum=[];for(let x=left;x<=right;x+=3){let inc=A*gauss(x-xc),ref=sign*A*gauss(x-(2*right-xc));incident.push([x,cy-inc]);reflected.push([x,cy-ref]);sum.push([x,cy-inc-ref])}line(incident,'#69cfff',2,[5,4]);line(reflected,'#ffb46c',2,[5,4]);line(sum,'#8ff5b0',4);circle(right,cy-A*gauss(right-xc)*(1+sign),j?9:6,j?'#ffe17b':'#ff7d86');if(!j)line([[right,cy-24],[right,cy+24]],'#ff7d86',5);else line([[right,cy-42],[right,cy+42]],'#ffffff55',2,[3,4]);text(j?'자유단 반사 (끝점 이동)':'고정단 반사 (끝점 고정)',75,cy-90,'#eaf5ff',19)}text('파랑: 입사파   주황: 반사파   초록: 합성파',75,485,'#a8c5e2',15);$('#readout').innerHTML=`자유단 끝점 변위 <b>${(2*A*gauss(right-xc)).toFixed(1)} px</b><br>고정단 끝점 변위 <b>0 px</b>`}
+function pendulum(){let {length:L,theta,gravity:g}=vals,omega=Math.sqrt(g/L),angle=theta*Math.PI/180*Math.cos(omega*t),px=450,py=100,scale=115,x=px+L*scale*Math.sin(angle),y=py+L*scale*Math.cos(angle);line([[px,py],[x,y]],'#c5e4ff',5);line([[px-60,py],[px+60,py]],'#c5e4ff',7);circle(px,py,8,'#ffffff');circle(x,y,24,'#ffce75');let arc=[];for(let a=-theta*Math.PI/180;a<=theta*Math.PI/180;a+=.015)arc.push([px+L*scale*Math.sin(a),py+L*scale*Math.cos(a)]);line(arc,'#77c8f0',2,[6,6]);$('#readout').innerHTML=`주기(근사) <b>${(2*Math.PI/omega).toFixed(2)} s</b><br>현재 각도 <b>${(angle*180/Math.PI).toFixed(1)}°</b>`}
+function superposition(){let {amp:A,wavelength:w,phase}=vals,cy=250,shift=phase*Math.PI/180,p1=[],p2=[],p3=[];for(let x=30;x<=870;x+=3){let a=2*Math.PI*x/w-2*t,b=a+shift,y1=A*Math.sin(a),y2=A*Math.sin(b);p1.push([x,cy-y1]);p2.push([x,cy-y2]);p3.push([x,cy-y1-y2])}line([[30,cy],[870,cy]],'#60758e',2,[5,5]);line(p1,'#70d5ff',2);line(p2,'#ffb46c',2);line(p3,'#a0f4af',4);text('파랑: 파동 1   주황: 파동 2   초록: 합성파',55,75);$('#readout').innerHTML=`합성 진폭 <b>${(2*A*Math.abs(Math.cos(shift/2))).toFixed(1)} px</b><br>위상차 <b>${phase}°</b>`}
+function induction(){
+ const {speed,turns,strength,area,resistance,compare}=vals;
+ // Gaussian flux coupling: a magnet close to the coil produces larger linked flux.
+ // The derivative of flux is taken with respect to the ACTUAL magnet position.
+ const coilX=510, sigma=115, f=0.5*speed, omega=2*Math.PI*f;
+ if(playing && !magnetDragging){magnetX=330+105*Math.sin(omega*t);magnetVelocity=105*omega*Math.cos(omega*t)}
+ if(!playing && !magnetDragging && performance.now()>magnetManualUntil)magnetVelocity=0;
+ const coupling=Math.exp(-0.5*((magnetX-coilX)/sigma)**2);
+ const flux=strength*area*1e-4*coupling;
+ const dFluxDx=flux*(-(magnetX-coilX)/(sigma*sigma));
+ const emf=-turns*dFluxDx*magnetVelocity;
+ const current=emf/resistance;
+ const peakVel=105*omega;
+ const peakGradient=strength*area*1e-4*Math.exp(-0.5)/sigma;
+ const iMax=turns*peakGradient*peakVel/resistance;
+ const baseMax=40*(0.8*80e-4)*Math.exp(-0.5)/sigma*(105*Math.PI)/20;
+ const mx=magnetX;
+ for(let j=0;j<7;j++){ctx.beginPath();ctx.ellipse(520+j*10-30,180,24,64,0,0,2*Math.PI);ctx.strokeStyle='#c7a5ff';ctx.lineWidth=3;ctx.stroke()}
+ ctx.fillStyle='#ef7187';ctx.fillRect(mx-75,155,75,48);ctx.fillStyle='#70a7f8';ctx.fillRect(mx,155,75,48);
+ text('N',mx-47,185,'white',19);text('S',mx+26,185,'white',19);
+ text('코일 (N='+turns+')',515,270);
+ text(playing?'▶ 자동 왕복 중':'✋ 정지 중: 자석을 드래그하세요',120,100,'#d5f4ff',17);
+ if(!playing){ctx.strokeStyle='#fbd0ed';ctx.lineWidth=2;ctx.strokeRect(mx-77,153,154,52)}
+ const meterX=672,meterY=110,meterW=207,meterH=186;
+ ctx.save();ctx.fillStyle='rgba(15,32,62,.92)';ctx.strokeStyle='#9ee7f6';ctx.lineWidth=2;
+ ctx.beginPath();ctx.roundRect(meterX,meterY,meterW,meterH,17);ctx.fill();ctx.stroke();
+ text('⚡ 유도 전류계',meterX+17,meterY+32,'#d5f4ff',19);
+ text('|I| = '+(Math.abs(current)*1000).toFixed(2)+' mA',meterX+15,meterY+78,'#7cf1d1',23);
+ text('기준 최대 '+(iMax*1000).toFixed(2)+' mA',meterX+17,meterY+111,'#d5e6ff',15);
+ const barX=meterX+17,barY=meterY+130,barW=meterW-34;
+ ctx.fillStyle='#304563';ctx.fillRect(barX,barY,barW,15);
+ ctx.fillStyle='#7cf1d1';ctx.fillRect(barX,barY,barW*Math.min(1,Math.abs(current)/(iMax||1)),15);
+ text(current>0.000001?'방향: +':current< -0.000001?'방향: −':'방향: 0',meterX+17,meterY+169,'#e5eaff',15);
+ ctx.strokeStyle='#9ee7f6';ctx.lineWidth=1.6;ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(583,183);ctx.lineTo(meterX,183);ctx.stroke();ctx.setLineDash([]);ctx.restore();
+ text('유도 전류 방향: '+(current>0.000001?'정방향 →':current< -0.000001?'역방향 ←':'순간적으로 0'),90,315,'#edf6ff',18);
+ const x0=85,x1=825,y0=390,scale=54;
+ line([[x0,y0],[x1,y0]],'#8799b0',1.5);
+ text('시간에 따른 유도 전류 (mA)',90,346,'#e6f1ff',17);
+ if(!window.inductionHistory)window.inductionHistory=[];
+ const hist=window.inductionHistory;
+ if(playing||magnetDragging){hist.push({t:performance.now()/1000,i:current});if(hist.length>240)hist.shift()}
+ const maxScale=Math.max(iMax,baseMax,0.00001);
+ const points=hist.map((h,j)=>[x0+(x1-x0)*j/239,y0-h.i/maxScale*scale]);
+ if(points.length>1)line(points,'#70e4ba',3);
+ if(compare){const ref=[];for(let j=0;j<=180;j++){const tt=t-2+j/45;const xx=330+105*Math.sin(Math.PI*tt),vv=105*Math.PI*Math.cos(Math.PI*tt),ff=.8*80e-4*Math.exp(-.5*((xx-coilX)/sigma)**2);const ii=-(40/20)*ff*(-(xx-coilX)/(sigma*sigma))*vv;ref.push([x0+(x1-x0)*j/180,y0-ii/maxScale*scale])}line(ref,'#f5b86e',2)}
+ text('● 현재 조건',100,473,'#70e4ba',15);if(compare)text('● 기준 조건',250,473,'#f5b86e',15);
+ const ratio=iMax/baseMax;
+ $('#readout').innerHTML=`<b>자석 이동과 유도 전류</b><br>자석 속도: <b>${magnetVelocity.toFixed(1)} px/s</b><br>순간 전류: <b>${(current*1000).toFixed(2)} mA</b><br>기준 최대 전류: <b>${(iMax*1000).toFixed(2)} mA</b><br>비교 기준 최대 전류: <b>${(baseMax*1000).toFixed(2)} mA</b><br>기준 대비: <b>${ratio.toFixed(2)}배</b><br>유도 기전력: <b>${emf.toFixed(4)} V</b><br>자기선속: <b>${flux.toFixed(5)} Wb</b><br><small>ε = −N dΦ/dt, I = ε/R</small>`;
+}
+
+function spring(){
+ const {mass:m,k,amp:A,amp2:B,gravity:g,orientation,energy,compare}=vals;
+ const omega=Math.sqrt(k/m),T=2*Math.PI/omega,dx=A*Math.cos(omega*t),v=-A*omega*Math.sin(omega*t),eq=m*g/k;
+ const E=.5*k*A*A,Ek=.5*m*v*v,Ep=.5*k*dx*dx;
+ const vertical=orientation===1;
+ function springCoil(x1,y1,x2,y2,coils=15){const points=[[x1,y1]];const vx=x2-x1,vy=y2-y1,L=Math.hypot(vx,vy),nx=-vy/L,ny=vx/L;for(let i=0;i<=coils*2;i++){let q=(i+1)/(coils*2+2),w=(i%2?1:-1)*13;points.push([x1+vx*q+nx*w,y1+vy*q+ny*w])}points.push([x2,y2]);line(points,'#83d9ff',4)}
+ if(!vertical){
+  const anchor=105,eqX=475,scale=115,x=eqX+dx*scale;
+  line([[anchor,165],[anchor,350]],'#a5bbd3',8);
+  line([[90,349],[840,349]],'#637d95',3);
+  springCoil(anchor,258,x-37,258);
+  ctx.fillStyle='#ffcc79';ctx.fillRect(x-37,215,74,86);
+  line([[eqX,175],[eqX,346]],'#ffe48b',2,[6,5]);
+  text('평형점',eqX-30,155,'#ffe48b',18);
+  text('수평: 중력과 수직항력 평형',92,75,'#d7eaff',18);
+  line([[eqX,390],[x,390]],'#7ff0b3',4);circle(x,390,5,'#7ff0b3');
+  text('x = '+dx.toFixed(2)+' m',350,430,'#8af2c3',19);
+ }else{
+  const anchorY=70,eqY=285,scale=70,y=eqY+dx*scale,boxH=68;
+  const naturalY=eqY-eq*scale;
+  line([[310,anchorY],[590,anchorY]],'#b8c8d9',9);
+  for(let x=315;x<=585;x+=19)line([[x,anchorY],[x-12,anchorY-16]],'#6f8aa6',2);
+  springCoil(450,anchorY,450,y-10);
+  ctx.fillStyle='#ffcb76';ctx.fillRect(410,y-10,80,boxH);
+  line([[580,eqY],[790,eqY]],'#ffe48b',2,[6,5]);
+  text('평형점',610,eqY-10,'#ffe48b',17);
+  if(naturalY>100&&naturalY<445){line([[580,naturalY],[790,naturalY]],'#88c8ff',2,[4,6]);text('자연 길이',610,naturalY-10,'#88c8ff',16)}
+  line([[450,eqY],[450,y]],'#8ef0b5',3,[3,4]);
+  text('x = '+dx.toFixed(2)+' m (아래쪽 +)',40,440,'#8ef0b5',18);
+  text('평형 신장량 mg/k = '+eq.toFixed(2)+' m',40,475,'#b9d9ff',17);
+  text('수직: 중력에 의해 평형점 이동',35,42,'#d7eaff',18);
+  line([[510,y+18],[510,y+57]],'#f4a7a7',3);text('mg ↓',525,y+55,'#ffb3b3',17);
+ }
+ if(energy){
+  const bx=vertical?35:645,by=vertical?95:115,bw=175;
+  text('역학적 에너지',bx,by-16,'#d6e9ff',16);
+  for(const [i,label,val,color] of [[0,'운동',Ek,'#74d7ff'],[1,'퍼텐셜',Ep,'#ffc476']]){
+   const yy=by+i*58;text(label,bx,yy,'#d6e9ff',14);
+   ctx.fillStyle='#28425d';ctx.fillRect(bx,yy+9,bw,16);
+   ctx.fillStyle=color;ctx.fillRect(bx,yy+9,bw*Math.min(1,val/Math.max(E,1e-8)),16);
+  }
+ }
+ if(compare){
+  // 동일한 m, k에서 서로 다른 두 진폭의 변위-시간 곡선: 같은 시간 간격으로 반복됨.
+  const gx=vertical?585:520,gy=vertical?105:325,gw=275,gh=135;
+  ctx.fillStyle='rgba(5,16,35,.88)';ctx.fillRect(gx-12,gy-24,gw+25,gh+52);
+  ctx.strokeStyle='#526985';ctx.strokeRect(gx-12,gy-24,gw+25,gh+52);
+  text('진폭 비교 · 변위-시간',gx,gy-7,'#f0f6ff',15);
+  const mid=gy+55,plotH=43;
+  line([[gx,mid],[gx+gw,mid]],'#8292ab',1,[4,4]);
+  const drawCurve=(amp,col)=>{const pts=[];for(let j=0;j<=160;j++){const time=j/160*2*T;pts.push([gx+j/160*gw,mid-Math.cos(omega*time)*amp/1.5*plotH])}line(pts,col,2.5)};
+  drawCurve(A,'#6edcff');drawCurve(B,'#ffbd73');
+  line([[gx+gw/2,gy+10],[gx+gw/2,mid+plotH]],'#b7f6b0',1,[3,4]);
+  text('0',gx,mid+plotH+18,'#c4d3e6',12);text('T',gx+gw/2-4,mid+plotH+18,'#b7f6b0',12);text('2T',gx+gw-19,mid+plotH+18,'#c4d3e6',12);
+  text('A '+A.toFixed(1)+'m',gx,gy+gh+15,'#6edcff',13);
+  text('B '+B.toFixed(1)+'m',gx+100,gy+gh+15,'#ffbd73',13);
+ }
+ $('#readout').innerHTML=`<strong>주기 공식</strong><br><b>T = 2π√(m/k) = ${T.toFixed(3)} s</b><br>각진동수 ω = √(k/m) = <b>${omega.toFixed(3)} rad/s</b><br>평형점 기준 변위 x = <b>${dx.toFixed(3)} m</b><br>속도 v = <b>${v.toFixed(3)} m/s</b><br>${vertical?`수직 평형 신장량 Δℓ = mg/k = <b>${eq.toFixed(3)} m</b><br>평형점 기준 복원력 F = −kx`: '수평 평형점에서 복원력 F = −kx'}<br>운동에너지 <b>${Ek.toFixed(2)} J</b> / 진동 퍼텐셜에너지 <b>${Ep.toFixed(2)} J</b><br>진동 에너지 총합 <b>${E.toFixed(2)} J</b>${compare?`<hr style="border:0;border-top:1px solid #39516e;margin:10px 0"><strong>진폭별 주기 비교</strong><br>진폭 A = <b>${A.toFixed(2)} m</b> → 주기 <b>${T.toFixed(3)} s</b><br>진폭 B = <b>${B.toFixed(2)} m</b> → 주기 <b>${T.toFixed(3)} s</b><br><b style="color:#8ef0b5">두 주기는 동일합니다!</b><br>진폭이 달라도 m과 k가 일정하면 주기는 변하지 않습니다.`:''}`;
+}
+let waterCache=null,lightCache=null;
+// 두 파원의 경로차가 일정한 곡선(쌍곡선)을 marching squares로 표시
+function drawWaterContours(w,d,phaseDeg,constructive,destructive){
+ const W=450,H=260,sx=110,y1=H/2-d/4,y2=H/2+d/4;
+ const mx=x=>20+x*860/W,my=y=>55+y*395/H;
+ const step=3,cols=Math.ceil(W/step),rows=Math.ceil(H/step);
+ const field=new Float32Array((cols+1)*(rows+1));
+ for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
+  const x=Math.min(W,i*step),y=Math.min(H,j*step);
+  field[j*(cols+1)+i]=Math.hypot(x-sx,y-y2)-Math.hypot(x-sx,y-y1);
+ }
+ const drawFamily=(isMax)=>{
+  const offset=phaseDeg/360;
+  const shift=isMax?0:0.5;
+  const color=isMax?'#ffe16b':'#ff91c2';
+  ctx.strokeStyle=color;ctx.lineWidth=isMax?2.1:1.9;
+  ctx.setLineDash(isMax?[]:[7,5]);
+  for(let n=-Math.ceil(d/w)-2;n<=Math.ceil(d/w)+2;n++){
+   const target=(n+shift-offset)*w;
+   if(Math.abs(target)>d+1e-7)continue;
+   ctx.beginPath();
+   for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+    const x0=i*step,x1=Math.min(W,(i+1)*step),y0=j*step,y1b=Math.min(H,(j+1)*step);
+    const a=field[j*(cols+1)+i]-target,b=field[j*(cols+1)+i+1]-target;
+    const c=field[(j+1)*(cols+1)+i+1]-target,e=field[(j+1)*(cols+1)+i]-target;
+    const edges=[];
+    function cross(v1,v2,ax,ay,bx,by){if((v1<0)!==(v2<0)){const q=v1/(v1-v2);edges.push([ax+(bx-ax)*q,ay+(by-ay)*q]);}}
+    cross(a,b,x0,y0,x1,y0);cross(b,c,x1,y0,x1,y1b);
+    cross(c,e,x1,y1b,x0,y1b);cross(e,a,x0,y1b,x0,y0);
+    if(edges.length===2){ctx.moveTo(mx(edges[0][0]),my(edges[0][1]));ctx.lineTo(mx(edges[1][0]),my(edges[1][1]));}
+    else if(edges.length===4){for(let k=0;k<4;k+=2){ctx.moveTo(mx(edges[k][0]),my(edges[k][1]));ctx.lineTo(mx(edges[k+1][0]),my(edges[k+1][1]));}}
+   }
+   ctx.stroke();
+  }
+  ctx.setLineDash([]);
+ };
+ ctx.save();ctx.beginPath();ctx.rect(20,55,860,395);ctx.clip();
+ if(constructive)drawFamily(true);
+ if(destructive)drawFamily(false);
+ ctx.restore();
+}
+function water(){let {wavelength:w,separation:d,frequency:f,phase:phaseDeg,contrast:c,showConstructive,showDestructive}=vals;let phaseOffset=phaseDeg*Math.PI/180;let W=450,H=260,im=ctx.createImageData(W,H),phase=t*f*2*Math.PI;let sx=110,sy1=H/2-d/4,sy2=H/2+d/4;for(let y=0;y<H;y++)for(let x=0;x<W;x++){let r1=Math.hypot(x-sx,y-sy1),r2=Math.hypot(x-sx,y-sy2),a1=Math.sin(2*Math.PI*r1/w-phase)/Math.sqrt(1+r1/70),a2=Math.sin(2*Math.PI*r2/w-phase+phaseOffset)/Math.sqrt(1+r2/70);let v=(a1+a2)*c/100;let k=(y*W+x)*4;im.data[k]=Math.max(0,Math.min(255,24+v*75));im.data[k+1]=Math.max(0,Math.min(255,102+v*72));im.data[k+2]=Math.max(0,Math.min(255,164+v*65));im.data[k+3]=255;}if(!waterCache){waterCache=document.createElement('canvas');waterCache.width=W;waterCache.height=H;}waterCache.getContext('2d').putImageData(im,0,0);ctx.drawImage(waterCache,20,55,860,395);if(showConstructive||showDestructive)drawWaterContours(w,d,phaseDeg,showConstructive,showDestructive);let mx=x=>20+x*860/W,my=y=>55+y*395/H;circle(mx(sx),my(sy1),7,'#ffdc86');circle(mx(sx),my(sy2),7,'#ffdc86');text('파원 1',mx(sx)+14,my(sy1)-12,'#ffffff',15);text('파원 2',mx(sx)+14,my(sy2)-12,'#ffffff',15);text('노랑 실선: 보강 간섭선    분홍 점선: 상쇄 간섭선',25,35,'#e7f3ff',17);$('#readout').innerHTML=`파장 <b>${w} px</b><br>파원 간격 / 파장 <b>${(d/w).toFixed(2)}</b><br>진동수 <b>${f.toFixed(1)} Hz</b><br>파원 위상차 <b>${phaseDeg}°</b><br>보강선 <b>${showConstructive?"표시":"숨김"}</b> · 상쇄선 <b>${showDestructive?"표시":"숨김"}</b><br>파원 관계 <b>${phaseDeg===0||phaseDeg===360?'동위상':phaseDeg===180?'반대 위상':'위상차 존재'}</b>`;}
+function sinc(x){return Math.abs(x)<1e-8?1:Math.sin(x)/x}
+function light(){let {slits:N,lambda,spacing,width,distance:L,diffraction:diff}=vals;let lam=lambda*1e-9,d=spacing*1e-3,a=width*1e-3;let half=0.012;let intensity=(pos,envelope=true)=>{let theta=Math.atan(pos/L),alpha=Math.PI*d*Math.sin(theta)/lam,beta=Math.PI*a*Math.sin(theta)/lam;let den=Math.sin(alpha),array=Math.abs(den)<1e-7?1:(Math.sin(N*alpha)/(N*den))**2;return Math.max(0,Math.min(1,(envelope?sinc(beta)**2:1)*array));};ctx.fillStyle='#e6f4ff';ctx.font='18px system-ui';ctx.fillText('슬릿',75,60);ctx.fillText('관찰 스크린',490,60);ctx.strokeStyle='#a7c4e8';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(115,90);ctx.lineTo(115,400);ctx.stroke();let slitY=[];for(let j=0;j<N;j++)slitY.push(245+(j-(N-1)/2)*Math.min(26,175/Math.max(1,N-1)));for(let y of slitY){ctx.strokeStyle='#ffe5a2';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(115,y-5);ctx.lineTo(115,y+5);ctx.stroke();ctx.strokeStyle='#ffffff20';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(120,y);ctx.lineTo(475,245);ctx.stroke();}let W=300,H=310,im=ctx.createImageData(W,H);let rgb=wavelengthRGB(lambda);for(let y=0;y<H;y++){let pos=(H/2-y)/(H/2)*half;let I=intensity(pos,!!diff),lum=Math.pow(I,.65);for(let x=0;x<W;x++){let k=(y*W+x)*4;im.data[k]=Math.round(7+rgb[0]*lum*.95);im.data[k+1]=Math.round(9+rgb[1]*lum*.95);im.data[k+2]=Math.round(15+rgb[2]*lum*.95);im.data[k+3]=255;}}if(!lightCache){lightCache=document.createElement('canvas');lightCache.width=W;lightCache.height=H;}lightCache.getContext('2d').putImageData(im,0,0);ctx.drawImage(lightCache,495,90,115,310);ctx.strokeStyle='#c8d7ec';ctx.lineWidth=2;ctx.strokeRect(495,90,115,310);ctx.fillStyle='#bcd0e7';ctx.font='14px system-ui';ctx.fillText('상대 세기 I/I₀',630,90);ctx.strokeStyle='#7995b8';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(630,400);ctx.lineTo(870,400);ctx.moveTo(630,90);ctx.lineTo(630,400);ctx.stroke();let pts=[],env=[];for(let y=0;y<=310;y+=2){let pos=(155-y)/155*half;pts.push([630+intensity(pos,!!diff)*225,90+y]);let theta=Math.atan(pos/L),beta=Math.PI*a*Math.sin(theta)/lam;env.push([630+sinc(beta)**2*225,90+y]);}line(pts,'#72e1ff',2.5);if(diff)line(env,'#ffc27c',1.8,[5,4]);text('중앙',620,250,'#dbeafe',13);let first=lam*L/d;let firstDiff=lam*L/a;$('#readout').innerHTML=`슬릿 수 <b>${N}개</b><br>간섭무늬 간격 (근축) <b>${(first*1000).toFixed(2)} mm</b><br>첫 회절 최소 위치 (근축) <b>±${(firstDiff*1000).toFixed(2)} mm</b><br>회절 포락선 <b>${diff?'적용':'숨김'}</b><br><small>화면은 중심에서 위·아래 ±12 mm 범위</small>`;}
+function wavelengthRGB(w){let r=0,g=0,b=0;if(w<440){r=-(w-440)/60;b=1}else if(w<490){g=(w-440)/50;b=1}else if(w<510){g=1;b=-(w-510)/20}else if(w<580){r=(w-510)/70;g=1}else if(w<645){r=1;g=-(w-645)/65}else{r=1}let fac=w<420?.4+.6*(w-380)/40:w>700?.4+.6*(750-w)/50:1;return [r,g,b].map(v=>Math.round(255*Math.max(0,v)*fac));}
+function transistor(){
+const {vin,vcc,rb,rc,beta}=vals;
+const ib=Math.max(0,(vin-0.7)/rb); // mA: V/kOhm
+const icActive=beta*ib;
+const icLimit=Math.max(0,(vcc-0.2)/rc);
+const ic=Math.min(icActive,icLimit);
+const vce=Math.max(0.2,vcc-ic*rc);
+const state=ib<1e-9?'차단 (OFF)':icActive>=icLimit?'포화 (ON)':'활성 영역';
+const lamp=Math.min(1,ic/Math.max(icLimit,0.001));
+const wire='#92b6d7';
+function path(pts,c=wire,w=4){line(pts,c,w)}
+function node(x,y){circle(x,y,5,'#c9e6ff')}
+// Common emitter NPN schematic, with current direction indicated.
+text('NPN 공통 이미터 회로',42,49,'#e8f3ff',23);
+path([[490,88],[490,137]]);path([[490,215],[490,264]]);
+path([[220,317],[220,326],[260,326]]);path([[355,326],[446,326]]);
+// resistor load
+ctx.strokeStyle='#ffd27c';ctx.lineWidth=4;ctx.strokeRect(472,137,36,78);
+text('Rc',520,175,'#ffd27c',18);text(rc.toFixed(1)+' kΩ',520,198,'#c8d9eb',15);
+// input base resistor
+path([[220,326],[260,326]]);ctx.strokeStyle='#8fd9ff';ctx.lineWidth=4;ctx.strokeRect(260,309,95,34);path([[355,326],[446,326]]);
+text('Rb '+rb.toFixed(0)+' kΩ',262,292,'#8fd9ff',17);
+// NPN transistor symbol
+circle(480,326,45,'#182f4b');ctx.beginPath();ctx.arc(480,326,45,0,2*Math.PI);ctx.strokeStyle='#a5d6ff';ctx.lineWidth=2;ctx.stroke();
+path([[446,326],[465,326]],'#c8e7ff',4);path([[465,300],[465,352]],'#c8e7ff',5);
+path([[465,311],[490,298],[490,264]],'#c8e7ff',4);path([[465,341],[490,354],[490,389]],'#c8e7ff',4);
+// emitter arrow outward
+path([[480,348],[490,354],[480,356]],'#ffc876',3);
+text('B',428,307,'#e5efff');text('C',506,277,'#e5efff');text('E',506,386,'#e5efff');
+// DC supply top and ground
+path([[490,88],[490,72]]);
+line([[465,72],[515,72]],'#ffc876',4);
+text('Vcc '+vcc.toFixed(1)+' V',247,120,'#ffdf9d',18);
+// Vin source drawn left
+circle(220,287,30,'#243b5c');ctx.beginPath();ctx.arc(220,287,30,0,2*Math.PI);ctx.strokeStyle='#8fd9ff';ctx.lineWidth=3;ctx.stroke();
+path([[220,317],[220,326]]);path([[220,257],[220,242],[165,242],[165,424],[490,424]]);
+text('+',214,279,'#ccecff',20);text('−',214,304,'#ccecff',20);
+text('Vin '+vin.toFixed(1)+' V',95,291,'#8fd9ff',19);
+// ground
+path([[490,389],[490,424]],wire,4);line([[465,424],[515,424]],'#a7b8cc',3);line([[475,432],[505,432]],'#a7b8cc',3);line([[484,440],[496,440]],'#a7b8cc',3);
+// illuminated load indicator as overlay, qualitative only
+let gx=710,gy=195;
+let glow=ctx.createRadialGradient(gx,gy,4,gx,gy,88);glow.addColorStop(0,`rgba(255,219,111,${0.75*lamp})`);glow.addColorStop(1,'rgba(255,219,111,0)');ctx.fillStyle=glow;ctx.fillRect(gx-90,gy-90,180,180);
+circle(gx,gy,34,lamp>.05?`rgb(255,${Math.round(125+110*lamp)},${Math.round(65+95*lamp)})`:'#52677d');
+ctx.strokeStyle='#dcecff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(gx,gy,34,0,Math.PI*2);ctx.stroke();
+text('부하 전류 표시',645,260,'#cbdff2',17);
+text(state,630,315,state.includes('포화')?'#8df0b6':state.includes('차단')?'#ffb1b1':'#ffda95',21);
+// animated charge markers only when current flows
+if(ic>0.001){let offset=(t*75* Math.min(ic/3,2))%180;for(let i=0;i<3;i++){let y=260-((offset+i*60)%180);circle(490,Math.max(88,y),4,'#7df0ff')}}
+$('#readout').innerHTML=`동작 영역 <b>${state}</b><br>베이스 전류 Ib <b>${ib.toFixed(3)} mA</b><br>컬렉터 전류 Ic <b>${ic.toFixed(3)} mA</b><br>컬렉터-이미터 전압 Vce <b>${vce.toFixed(2)} V</b><br>전류 이득 Ic/Ib <b>${ib>0?(ic/ib).toFixed(1):'—'}</b>`;
+}
+function standing(){
+ const {system=0,boundary=0,harmonic:n,amplitude:A,frequency:f,components,markers,length:meters=1.2,waveSpeed:v=340}=vals;
+ const left=92,right=810,L=right-left,cy=255;
+ const isString=system===0, isOpen=system===1;
+ const quarter= isString?boundary===1:!isOpen;
+ const order=quarter?(2*n-1):2*n;
+ const kL=order*Math.PI/2, k=kL/L, lambda=4*meters/order;
+ const omega=2*Math.PI*f,phase=omega*t;
+ const shape=u=>isOpen?Math.cos(k*u):Math.sin(k*u);
+ const a=[],b=[],sum=[],upper=[],lower=[];
+ for(let x=left;x<=right;x+=2){let u=x-left,sp=shape(u);
+   let z=A*sp*Math.cos(phase);
+   sum.push([x,cy-z]);upper.push([x,cy-A*Math.abs(sp)]);lower.push([x,cy+A*Math.abs(sp)]);
+   // Two counterpropagating waves with phases chosen for the correct standing-wave boundary.
+   let q1=isOpen?A/2*Math.cos(k*u-phase):A/2*Math.sin(k*u-phase);
+   let q2=isOpen?A/2*Math.cos(k*u+phase):A/2*Math.sin(k*u+phase);
+   a.push([x,cy-q1]);b.push([x,cy-q2]);
+ }
+ if(!isString){
+   ctx.fillStyle='rgba(103,181,237,.09)';ctx.fillRect(left,cy-105,L,210);
+   ctx.strokeStyle='#8db4d7';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(left,cy-105);ctx.lineTo(right,cy-105);ctx.moveTo(left,cy+105);ctx.lineTo(right,cy+105);ctx.stroke();
+   if(!isOpen){ctx.strokeStyle='#e8a878';ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(left,cy-105);ctx.lineTo(left,cy+105);ctx.stroke();}
+   // Air particles oscillate longitudinally, not transversely.
+   for(let row=-2;row<=2;row++)for(let j=0;j<=45;j++){
+     let u=12+j*(L-24)/45;
+     let shift=A*.43*shape(u)*Math.cos(phase);
+     circle(left+u+shift,cy+row*29,2.7,'#9ce7ff');
+   }
+ }
+ line([[left,cy],[right,cy]],'#8296ad',2,[5,6]);line(upper,'#53718e',1,[4,5]);line(lower,'#53718e',1,[4,5]);
+ if(components){line(a,'#65cfff',2);line(b,'#ffae76',2)}line(sum,'#7ff4ac',4);
+ if(isString){line([[left,cy-95],[left,cy+95]],'#e1ebff',5);if(!quarter)line([[right,cy-95],[right,cy+95]],'#e1ebff',5);else circle(right,cy-A*shape(L)*Math.cos(phase),9,'#ffe27a')}
+ let nodes=[],antinodes=[];
+ for(let j=0;j<=n+2;j++){
+  let un=isOpen?(j+.5)*Math.PI/k:j*Math.PI/k;
+  let ua=isOpen?j*Math.PI/k:(j+.5)*Math.PI/k;
+  if(un>=-1e-6&&un<=L+1e-6)nodes.push(un);
+  if(ua>=-1e-6&&ua<=L+1e-6)antinodes.push(ua);
+ }
+ if(markers){for(let u of nodes)circle(left+u,cy,6,'#ff839b');for(let u of antinodes){let x=left+u;line([[x,cy-A],[x,cy+A]],'#f9d76b',1,[3,5]);circle(x,cy-A*shape(u)*Math.cos(phase),6,'#f9d76b')}}
+ const name=isString?'현의 진동':isOpen?'개관 진동 (양끝 열림)':'폐관 진동 (왼쪽 닫힘)';
+ text(name,80,52,'#eaf5ff',24);
+ text(isString?'초록: 줄의 횡방향 변위':'초록: 공기 입자의 종방향 변위를 세로로 펼친 그래프',80,84,'#c4ddf7',16);
+ text('빨강: 변위 마디   노랑: 변위 배',80,112,'#f7dca6',16);
+ text(isString?'왼쪽 고정':isOpen?'열린 끝 · 변위 배':'닫힌 끝 · 변위 마디',left-8,405,'#c8d7ea',15);
+ text(isString?(quarter?'오른쪽 자유':'오른쪽 고정'):isOpen?'열린 끝 · 변위 배':'열린 끝 · 변위 배',right-160,405,'#c8d7ea',15);
+ const eq=quarter?`L = (2n−1)λ/4`:`L = nλ/2`;
+ const f0=v/lambda;
+ $('#readout').innerHTML=`실험 <b>${name}</b><br>진동 모드 <b>${n}차</b><br>공명 조건 <b>${eq}</b><br>파장 <b>${lambda.toFixed(3)} m</b><br>고유진동수 <b>${f0.toFixed(1)} Hz</b><br>변위 마디 <b>${nodes.length}개</b> / 변위 배 <b>${antinodes.length}개</b>${!isString?'<br>압력의 마디·배는 변위와 반대':''}`;
+}
+
+// Web Audio is only started by an explicit user gesture.
+let audioCtx=null,osc=null,gainNode=null,toneOn=false;
+function stopTone(){toneOn=false;if(gainNode&&audioCtx){gainNode.gain.setTargetAtTime(0,audioCtx.currentTime,.015)}if(osc){try{osc.stop((audioCtx?.currentTime||0)+.08)}catch(e){}osc=null}if($('#audioToggle'))$('#audioToggle').textContent='🔊 소리 재생'}
+function resonanceInfo(){const L=vals.length||.43,f=vals.frequency||200,v=vals.soundSpeed||340,g=vals.damping||.07;let best=0,bestErr=Infinity;for(let n=1;n<=14;n++){let fn=(2*n-1)*v/(4*L),err=Math.abs(f-fn)/fn;if(err<bestErr){bestErr=err;best=n}}const fn=(2*best-1)*v/(4*L),det=(f-fn)/fn,res=1/(1+(det/g)**2);return {L,f,v,fn,best,res,lambda:v/f}}
+function updateTone(){if(!toneOn||!audioCtx||!osc||!gainNode)return;const q=resonanceInfo();osc.frequency.setTargetAtTime(q.f,audioCtx.currentTime,.012);const loud=Math.max(0,Math.min(1,(vals.volume||0)/100));gainNode.gain.setTargetAtTime(loud*(.08+.27*q.res),audioCtx.currentTime,.03)}
+$('#audioToggle').onclick=async()=>{if(toneOn){stopTone();return}try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();osc=audioCtx.createOscillator();gainNode=audioCtx.createGain();osc.type='sine';gainNode.gain.value=0;osc.connect(gainNode);gainNode.connect(audioCtx.destination);osc.start();toneOn=true;$('#audioToggle').textContent='🔇 소리 끄기';updateTone()}catch(e){alert('이 브라우저에서는 소리를 재생할 수 없습니다.')}};
+function aircolumn(){
+ const q=resonanceInfo(),{L,f,v,fn,best,res,lambda}=q;
+ const x=270,top=105,bottom=435,pipeH=310,pipeW=118,waterY=bottom-L/1.2*pipeH;
+ text('기주공명 · 한쪽 열린 관',45,45,'#eaf5ff',25);
+ text('진동수를 조절하고 소리를 재생해 음높이 변화를 들어보세요',45,76,'#b8d5f2',15);
+ // source and sound-wave propagation
+ circle(108,165,30,'#6d8bb3');circle(108,165,16,'#283c59');
+ for(let j=0;j<4;j++){const rad=22+j*19+(t*65)%19;ctx.beginPath();ctx.arc(108,165,rad,-.85,.85);ctx.strokeStyle=`rgba(130,224,255,${.7-j*.13})`;ctx.lineWidth=2;ctx.stroke()}
+ text('소리 발생기',52,228,'#c8dff4',16);
+ // tube with water level, open at top
+ ctx.fillStyle='rgba(113,183,245,.07)';ctx.fillRect(x,top,pipeW,bottom-top);
+ ctx.strokeStyle='#9cc9e9';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bottom);ctx.lineTo(x+pipeW,bottom);ctx.lineTo(x+pipeW,top);ctx.stroke();
+ ctx.fillStyle='rgba(55,163,245,.62)';ctx.fillRect(x+4,waterY,pipeW-8,bottom-waterY-4);
+ for(let j=0;j<18;j++){let xx=x+5+j*(pipeW-10)/17;circle(xx,waterY+2+Math.sin(j*.8+t*5)*2,2,'#b6f2ff')}
+ text('열린 끝 (변위 배)',x-48,top-22,'#fbd98b',16);
+ text('수면 (변위 마디)',x-45,Math.min(bottom+25,waterY+28),'#a6e9ff',15);
+ // Longitudinal displacement of air particles. Approximate driven mode near resonance.
+ const k=2*Math.PI/lambda,amp=4+17*res;
+ for(let row=0;row<5;row++)for(let j=0;j<14;j++){
+   const depth=(j+.4)/14*L;const shape=Math.sin(k*depth);const shift=amp*shape*Math.cos(2*Math.PI*Math.min(f,9)*t);const yy=top+(waterY-top)*(j+.4)/14;
+   circle(x+15+row*22,yy+shift,2.7,'#b4f6cb');
+ }
+ // Pressure response / resonance curve vs frequency
+ const gx=485,gy=150,gw=365,gh=195;
+ text('공명 세기 (진동수별)',gx,115,'#eaf5ff',19);
+ line([[gx,gy],[gx,gy+gh],[gx+gw,gy+gh]],'#9cb0c7',2);
+ let pts=[];for(let i=0;i<=gw;i+=2){const ff=100+i/gw*1100;let rr=0;for(let n=1;n<=14;n++){const f0=(2*n-1)*v/(4*L),d=(ff-f0)/f0;rr=Math.max(rr,1/(1+(d/(vals.damping||.07))**2))}pts.push([gx+i,gy+gh-rr*(gh-12)])}
+ line(pts,'#77efbc',3);
+ const markerX=gx+(f-100)/1100*gw;line([[markerX,gy],[markerX,gy+gh]],'#ffcf78',2,[5,4]);
+ text('100 Hz',gx,gy+gh+23,'#c6d8eb',13);text('1200 Hz',gx+gw-62,gy+gh+23,'#c6d8eb',13);
+ text('현재: '+Math.round(f)+' Hz',gx,gy+gh+52,'#ffdb8b',18);
+ text('공기 기둥 길이 '+L.toFixed(2)+' m',x-60,476,'#d2e8ff',16);
+ const status=res>.75?'공명에 가까움':res>.25?'부분 공명':'공명에서 벗어남';
+ $('#readout').innerHTML=`현재 진동수 <b>${f.toFixed(0)} Hz</b><br>파장 <b>${lambda.toFixed(3)} m</b><br>가장 가까운 공명 <b>${best}차 (${fn.toFixed(1)} Hz)</b><br>상대 공명 세기 <b>${(res*100).toFixed(0)}%</b><br>상태 <b>${status}</b><br><small>높은 진동수일수록 높은 음으로 들립니다. 음량은 청취 환경에 따라 달라집니다.</small>`;
+ updateTone();
+}
+
+
+const historyEvents=[
+{era:'고대~중세',date:'기원전 4세기',who:'아리스토텔레스',title:'자연을 설명하려는 시도',body:'운동과 우주를 체계적으로 설명하려 했지만, 일부 주장은 후대 실험을 통해 수정되었습니다.',tag:'자연철학'},
+{era:'고대~중세',date:'기원전 3세기',who:'아르키메데스',title:'부력과 지레의 원리',body:'부력과 평형을 수학적으로 연구하며 정량적 물리학의 토대를 마련했습니다.',tag:'역학'},
+{era:'고대~중세',date:'11세기',who:'이븐 알하이삼',title:'빛과 시각의 실험 연구',body:'빛이 눈으로 들어온다는 설명을 발전시키고 광학을 실험적으로 연구했습니다.',tag:'광학'},
+{era:'과학혁명',date:'1543년',who:'니콜라우스 코페르니쿠스',title:'태양 중심 우주 모형',body:'지구를 포함한 행성이 태양 주위를 돈다는 체계적 모형을 제시했습니다.',tag:'천문학'},
+{era:'과학혁명',date:'1609~1619년',who:'요하네스 케플러',title:'행성 운동 법칙',body:'관측 자료를 분석해 타원 궤도와 면적속도 일정 등 세 법칙을 정립했습니다.',tag:'천체역학'},
+{era:'과학혁명',date:'17세기 초',who:'갈릴레오 갈릴레이',title:'낙하 운동과 실험',body:'운동을 관측과 수학으로 연구하고 망원경 관측으로 우주관의 변화를 촉진했습니다.',tag:'운동학'},
+{era:'과학혁명',date:'1687년',who:'아이작 뉴턴',title:'운동 법칙과 만유인력',body:'『프린키피아』에서 운동 법칙과 중력 법칙을 통해 지상과 천상의 운동을 연결했습니다.',tag:'고전역학'},
+{era:'19세기',date:'1801년경',who:'토머스 영',title:'빛의 간섭 실험',body:'이중 슬릿 간섭으로 빛의 파동적 성질을 뒷받침했습니다.',tag:'파동광학'},
+{era:'19세기',date:'1831년',who:'마이클 패러데이',title:'전자기 유도 발견',body:'변하는 자기장이 회로에 기전력을 유도하는 현상을 실험으로 밝혔습니다.',tag:'전자기학'},
+{era:'19세기',date:'1860년대',who:'제임스 클러크 맥스웰',title:'전자기장 이론',body:'전기와 자기를 통합하고 빛을 전자기파로 설명했습니다.',tag:'전자기학'},
+{era:'19세기',date:'1897년',who:'J. J. 톰슨',title:'전자 발견',body:'음극선 실험을 통해 전자의 전하 대 질량비를 측정하여 원자 내부 구조 연구의 길을 열었습니다.',tag:'원자물리'},
+{era:'현대물리',date:'1900년',who:'막스 플랑크',title:'에너지 양자 가설',body:'흑체복사를 설명하기 위해 에너지 교환이 불연속적이라는 가설을 도입했습니다.',tag:'양자론'},
+{era:'현대물리',date:'1905년',who:'알베르트 아인슈타인',title:'특수상대성 이론과 광전효과',body:'시간·공간의 상대성과 빛의 양자적 성질을 설명하는 중요한 논문들을 발표했습니다.',tag:'상대성·양자'},
+{era:'현대물리',date:'1911년',who:'어니스트 러더퍼드',title:'원자핵 모형',body:'알파 입자 산란 실험 결과를 토대로 원자의 중심에 작은 원자핵이 있다고 설명했습니다.',tag:'원자물리'},
+{era:'현대물리',date:'1913년',who:'닐스 보어',title:'보어의 수소 원자 모형',body:'전자 궤도의 에너지가 양자화되어 있다고 가정하고, 에너지 준위 사이의 전이로 수소 원자의 선 스펙트럼을 설명했습니다. 고전역학과 초기 양자론을 연결한 중요한 모형입니다.',tag:'원자·양자'},
+{era:'현대물리',date:'1915년',who:'알베르트 아인슈타인',title:'일반상대성 이론',body:'중력을 시공간의 기하학으로 설명하는 이론을 완성했습니다.',tag:'중력'},
+{era:'현대물리',date:'1925~1926년',who:'하이젠베르크·슈뢰딩거 등',title:'양자역학의 정립',body:'행렬역학과 파동역학을 통해 미시 세계를 정량적으로 기술하는 틀이 확립되었습니다.',tag:'양자역학'},
+{era:'현대물리',date:'1947년',who:'바딘·브래튼·쇼클리',title:'트랜지스터 발명',body:'반도체를 이용한 증폭·스위칭 소자가 개발되어 현대 전자기술의 기반이 되었습니다.',tag:'반도체'},
+{era:'현대물리',date:'2012년',who:'ATLAS·CMS 공동연구팀',title:'힉스 보손 발견',body:'CERN의 대형 강입자 충돌기 실험에서 힉스 보손과 일치하는 새로운 입자가 발견되었습니다.',tag:'입자물리'}
+];
+const historyQuestions=[
+{q:'수소 원자의 선 스펙트럼을 에너지 준위로 설명한 과학자는?',options:['닐스 보어','아이작 뉴턴','마이클 패러데이'],answer:0,why:'보어는 1913년 양자화된 전자 궤도와 에너지 준위 전이를 도입했습니다.'},
+{q:'행성 운동의 세 법칙을 정립한 과학자는?',options:['케플러','패러데이','플랑크'],answer:0,why:'케플러는 관측 자료로 행성의 타원 궤도와 면적속도 법칙 등을 발견했습니다.'},
+{q:'전자기 유도를 발견한 과학자는?',options:['뉴턴','패러데이','아르키메데스'],answer:1,why:'패러데이는 1831년 전자기 유도 현상을 실험적으로 발견했습니다.'},
+{q:'빛의 이중 슬릿 간섭 실험과 관련된 인물은?',options:['토머스 영','러더퍼드','갈릴레오'],answer:0,why:'영의 간섭 실험은 빛의 파동성을 뒷받침합니다.'},
+{q:'1900년 에너지 양자 가설을 제시한 인물은?',options:['맥스웰','플랑크','코페르니쿠스'],answer:1,why:'플랑크는 흑체복사를 설명하면서 에너지 양자 가설을 도입했습니다.'},
+{q:'일반상대성 이론이 완성된 연도는?',options:['1687년','1905년','1915년'],answer:2,why:'아인슈타인은 1915년 일반상대성 이론의 중력장 방정식을 완성했습니다.'}
+];
+// Wikimedia/Wikipedia portraits are loaded only when online; the rest of JOOLAB works offline.
+const scientistPages={
+'아리스토텔레스':'Aristotle','아르키메데스':'Archimedes','이븐 알하이삼':'Ibn al-Haytham',
+'니콜라우스 코페르니쿠스':'Nicolaus Copernicus','요하네스 케플러':'Johannes Kepler',
+'갈릴레오 갈릴레이':'Galileo Galilei','아이작 뉴턴':'Isaac Newton','토머스 영':'Thomas Young (scientist)',
+'마이클 패러데이':'Michael Faraday','제임스 클러크 맥스웰':'James Clerk Maxwell',
+'J. J. 톰슨':'J. J. Thomson','막스 플랑크':'Max Planck','알베르트 아인슈타인':'Albert Einstein',
+'어니스트 러더퍼드':'Ernest Rutherford','닐스 보어':'Niels Bohr',
+'하이젠베르크·슈뢰딩거 등':'Werner Heisenberg','바딘·브래튼·쇼클리':'John Bardeen'
+};
+const portraitCache=new Map();
+async function loadScientistPortrait(name,holder){
+ const page=scientistPages[name];if(!page)return;
+ try{
+  let url=portraitCache.get(page);
+  if(!url){const api='https://en.wikipedia.org/w/api.php?action=query&format=json&prop=pageimages&pithumbsize=220&redirects=1&origin=*&titles='+encodeURIComponent(page);
+   const resp=await fetch(api);if(!resp.ok)throw Error('photo unavailable');
+   const data=await resp.json();const pages=Object.values(data.query?.pages||{});url=pages[0]?.thumbnail?.source;
+   if(!url)throw Error('no portrait');portraitCache.set(page,url);
+  }
+  if(!holder.isConnected)return;
+  const img=document.createElement('img');img.className='history-portrait';img.alt=name+' 초상 또는 사진';img.loading='lazy';img.referrerPolicy='no-referrer';img.src=url;
+  img.onerror=()=>img.remove();holder.prepend(img);
+  const avatar=holder.querySelector('.history-avatar');if(avatar)avatar.remove();
+ }catch(e){/* Offline: preserve the illustrated avatar. */}
+}
+let historyEra='전체',historyQuizIndex=0,historyScore=0,historyAnswered=false;
+function renderHistory(){
+ const el=$('#historyPage');el.innerHTML='';
+ const intro=document.createElement('div');intro.className='history-intro';intro.innerHTML='<h3>🕰️ 물리학 시간 여행</h3><p>고대의 자연철학에서 양자역학까지! 시대별로 발견을 살펴보고 마지막에는 퀴즈로 도전해 보세요. ✨</p>';el.append(intro);
+ const tabs=document.createElement('div');tabs.className='history-tabs';['전체','고대~중세','과학혁명','19세기','현대물리'].forEach(era=>{const b=document.createElement('button');b.textContent=era;b.className=era===historyEra?'selected':'';b.onclick=()=>{historyEra=era;renderHistory()};tabs.append(b)});el.append(tabs);
+ const count=document.createElement('p');count.className='history-counter';const events=historyEvents.filter(e=>historyEra==='전체'||e.era===historyEra);count.textContent=`📍 ${events.length}개의 역사적 순간`;el.append(count);const photoNote=document.createElement('p');photoNote.className='history-photo-note';photoNote.textContent='📷 과학자 사진·초상화는 인터넷 연결 시 Wikipedia/Wikimedia 자료를 불러옵니다. 고대 인물은 후대에 제작된 초상화일 수 있습니다.';el.append(photoNote);
+ const grid=document.createElement('div');grid.className='history-grid';events.forEach(e=>{const card=document.createElement('article');card.className='history-item';card.innerHTML=`<div class="date">${e.date} · ${e.tag}</div><h4>${e.title}</h4><div class="history-person-row"><div class="history-avatar" aria-hidden="true">👩‍🔬</div><div class="person">${e.who}</div></div><p>${e.body}</p>`;const personRow=card.querySelector('.history-person-row');loadScientistPortrait(e.who,personRow);grid.append(card)});el.append(grid);
+ const quiz=document.createElement('div');quiz.className='history-quiz';quiz.id='historyQuiz';el.append(quiz);renderHistoryQuiz();
+}
+function renderHistoryQuiz(){const el=$('#historyQuiz');if(!el)return;el.innerHTML='';const title=document.createElement('h3');title.textContent='🧠 물리학사 미니 퀴즈';el.append(title);if(historyQuizIndex>=historyQuestions.length){const p=document.createElement('p');p.textContent=`완료! ${historyQuestions.length}문제 중 ${historyScore}문제 정답 🎉`;el.append(p);const restart=document.createElement('button');restart.className='next';restart.textContent='다시 도전하기';restart.onclick=()=>{historyQuizIndex=0;historyScore=0;historyAnswered=false;renderHistoryQuiz()};el.append(restart);return}const q=historyQuestions[historyQuizIndex];const num=document.createElement('p');num.className='history-counter';num.textContent=`${historyQuizIndex+1} / ${historyQuestions.length} · 현재 ${historyScore}점`;el.append(num);const prompt=document.createElement('p');prompt.style.fontWeight='800';prompt.textContent=q.q;el.append(prompt);const feedback=document.createElement('p');feedback.className='history-feedback';q.options.forEach((option,i)=>{const b=document.createElement('button');b.textContent=option;b.disabled=historyAnswered;b.onclick=()=>{if(historyAnswered)return;historyAnswered=true;if(i===q.answer)historyScore++;feedback.textContent=(i===q.answer?'정답! 🎉 ':'아쉬워요! ')+q.why;renderHistoryQuiz()};el.append(b)});if(historyAnswered){feedback.textContent=`정답: ${q.options[q.answer]} · ${q.why}`;feedback.style.color='#6251a2'}el.append(feedback);if(historyAnswered){const next=document.createElement('button');next.className='next';next.textContent=historyQuizIndex===historyQuestions.length-1?'결과 보기':'다음 문제 →';next.onclick=()=>{historyQuizIndex++;historyAnswered=false;renderHistoryQuiz()};el.append(next)}}
+function openHistory(){stopTone();mode='history';playing=false;$('#modalTitle').textContent='📜 물리학사 탐험';$('#simulationLayout').classList.add('hidden');$('#historyPage').classList.remove('hidden');$('#modal').classList.add('show');historyEra='전체';historyQuizIndex=0;historyScore=0;historyAnswered=false;renderHistory();$('.dialog').scrollTop=0}
+
+
+const fallPalette=['#6dd5ff','#ffb36b','#b99cff','#8be6a0','#ff8cb3','#f5d76d','#76ded1','#f3a1e9'];
+function setupFreefall(){
+ const holder=document.createElement('div');holder.id='fallEditor';holder.innerHTML=`<hr style="border:0;border-top:1px solid #ddd0e9;margin:15px 0"><b>🍎 낙하시킬 물체 직접 추가</b><label for="fallMass">새 물체 질량 (kg)</label><input id="fallMass" type="number" min="0.1" max="1000" step="0.1" value="2" style="width:100%;padding:8px;border:1px solid #b7a6d6;border-radius:9px"><button id="fallAdd" class="btn" style="margin:9px 0;width:100%">＋ 물체 추가</button><div id="fallList"></div><p class="note">에너지 그래프를 보려는 물체를 선택하세요. 시간–속력 그래프는 모든 질량에서 같습니다. 시작 높이는 모든 물체에 동일하게 적용됩니다.</p>`;
+ $('#sliders').append(holder);
+ $('#fallAdd').onclick=()=>{const m=Number($('#fallMass').value);if(!Number.isFinite(m)||m<=0||m>1000){alert('질량은 0보다 크고 1000 kg 이하로 입력해 주세요.');return}if(freefallObjects.length>=8){alert('최대 8개까지 추가할 수 있습니다.');return}freefallObjects.push({id:++freefallId,mass:m});freefallSelected=freefallId;t=0;renderFreefallList();draw()};
+ freefallObjects=[{id:++freefallId,mass:1},{id:++freefallId,mass:5}];freefallSelected=1;renderFreefallList();
+}
+function renderFreefallList(){const root=$('#fallList');if(!root)return;root.innerHTML='';freefallObjects.forEach((o,i)=>{const r=document.createElement('div');r.style.cssText='display:flex;align-items:center;gap:6px;margin:7px 0';const select=document.createElement('button');select.textContent=`● ${o.mass} kg`;select.style.cssText=`flex:1;padding:8px;border-radius:8px;cursor:pointer;background:${o.id===freefallSelected?'#e7d9ff':'#fff'};border:2px solid ${fallPalette[i]};color:#45365d`;select.onclick=()=>{freefallSelected=o.id;renderFreefallList();draw()};const del=document.createElement('button');del.textContent='✕';del.title='물체 삭제';del.style.cssText='padding:8px;border-radius:8px;background:#fff0f0;color:#ad4660;border:0;cursor:pointer';del.onclick=()=>{freefallObjects=freefallObjects.filter(q=>q.id!==o.id);if(freefallSelected===o.id)freefallSelected=freefallObjects[0]?.id||0;renderFreefallList();draw()};r.append(select,del);root.append(r)});}
+function freefall(){
+ const H=vals.height,g=vals.gravity,tf=Math.sqrt(2*H/g),tt=Math.min(t,tf),h=Math.max(0,H-.5*g*tt*tt),v=g*tt;
+ // Large falling scene on left, quantitative charts on right.
+ const left=55,top=82,bottom=426,ground=bottom;
+ ctx.fillStyle='#163650';ctx.fillRect(28,55,385,398);ctx.fillStyle='#3d765a';ctx.fillRect(28,ground,385,27);
+ for(let j=0;j<=5;j++){const yy=ground-j*(ground-top)/5;line([[45,yy],[402,yy]],'#9bb9c655',1,[4,5]);text(`${(H*j/5).toFixed(0)} m`,48,yy-5,'#d4e9f7',11)}
+ text('자유낙하 애니메이션',48,36,'#d6ecff',19);
+ freefallObjects.forEach((o,i)=>{const x=110+(i%4)*83,y=ground-(h/H)*(ground-top)-15-(i>=4?35:0);circle(x,y,13,fallPalette[i]);text(`${o.mass}kg`,x-23,y-21,'#ffffff',12);if(i>=4){/* display overflow rows as smaller offset markers */}});
+ const x0=465,x1=865,w=x1-x0;
+ const obj=freefallObjects.find(o=>o.id===freefallSelected)||freefallObjects[0],m=obj?.mass||1;
+ function axes(y0,y1,title,yMax,xLabel){
+   text(title,x0,y0-9,'#d6ecff',14);
+   line([[x0,y0],[x0,y1],[x1,y1]],'#9ab0ca',1);
+   for(let i=1;i<=4;i++){
+     const yy=y1-(y1-y0)*i/4;
+     line([[x0,yy],[x1,yy]],'#ffffff22',1,[3,4]);
+   }
+   text('0',x0+3,y1+13,'#b8d3e9',10);
+   text(xLabel,x1-3,y1+13,'#b8d3e9',10,'right');
+   text(yMax.toFixed(1),x0+4,y0+11,'#b8d3e9',10);
+ }
+ const vmax=Math.sqrt(2*g*H),d=H-h;
+ // 1. Distance versus speed (nonlinear square-root curve).
+ const a0=66,a1=159;
+ axes(a0,a1,'① 낙하 거리–속력',vmax,`거리 ${H.toFixed(0)} m`);
+ let pts=[];
+ for(let j=0;j<=120;j++){const dd=H*j/120;pts.push([x0+w*j/120,a1-(a1-a0)*Math.sqrt(2*g*dd)/vmax]);}
+ line(pts,'#6dd5ff',2.7);
+ let cx=x0+w*d/H,cy=a1-(a1-a0)*v/vmax;
+ line([[cx,a0],[cx,a1]],'#ffffff88',1,[3,4]);circle(cx,cy,5,'#ffffff');
+ // 2. Time versus speed, with a live cursor and terminal time.
+ const b0=207,b1=301;
+ axes(b0,b1,'② 시간–속력 (v = gt)',vmax,`시간 ${tf.toFixed(2)} s`);
+ line([[x0,b1],[x1,b0]],'#ffd279',2.9);
+ cx=x0+w*tt/tf;cy=b1-(b1-b0)*v/vmax;
+ line([[cx,b0],[cx,b1]],'#ffffff88',1,[3,4]);
+ line([[x0,cy],[cx,cy]],'#ffffff66',1,[3,4]);circle(cx,cy,5,'#ffffff');
+ text(`현재 ${tt.toFixed(2)} s / ${v.toFixed(2)} m/s`,x0+140,b0+12,'#ffe5a8',12);
+ // 3. Mechanical energy vs distance, selected mass.
+ const c0=350,c1=441,maxE=m*g*H;
+ axes(c0,c1,`③ 역학적 에너지 (${obj?m+' kg':'선택 물체 없음'})`,maxE,`거리 ${H.toFixed(0)} m`);
+ const curves=[{fn:dd=>m*g*(H-dd),c:'#ffba69'},{fn:dd=>m*g*dd,c:'#6edcff'},{fn:dd=>maxE,c:'#a8f3ad'}];
+ curves.forEach(curve=>{const path=[];for(let j=0;j<=100;j++){const dd=H*j/100;path.push([x0+w*j/100,c1-(c1-c0)*curve.fn(dd)/maxE])}line(path,curve.c,2.5)});
+ cx=x0+w*d/H;line([[cx,c0],[cx,c1]],'#ffffffaa',1,[4,4]);
+ text('주황 위치E  ·  파랑 운동E  ·  초록 역학E',x0,477,'#d7e5f8',11);
+ const energy=m*g*H;
+ $('#readout').innerHTML=`<b>낙하 시작 높이:</b> ${H.toFixed(1)} m<br><b>현재 높이:</b> ${h.toFixed(2)} m · <b>낙하 거리:</b> ${(H-h).toFixed(2)} m<br><b>속력:</b> ${v.toFixed(2)} m/s · <b>지면 도달 시간:</b> ${tf.toFixed(2)} s<br><b>선택 물체:</b> ${obj?m+' kg':'없음'}<br><b>위치에너지:</b> ${(m*g*h).toFixed(2)} J<br><b>운동에너지:</b> ${(.5*m*v*v).toFixed(2)} J<br><b>역학적 에너지:</b> ${energy.toFixed(2)} J<br><b>결론:</b> 질량과 관계없이 낙하 속력은 같고, 에너지는 질량에 비례합니다.`;
+}
+
+function impact(){
+ const H=vals.height,m=vals.mass,g=9.8,v0=Math.sqrt(2*g*H),tf=Math.sqrt(2*H/g),J=m*v0;
+ const cases=[{name:'방석',color:'#70d9a5',tau:vals.cushionTime,x:200},{name:'시멘트',color:'#ff9a9d',tau:vals.concreteTime,x:660}];
+ const u=Math.max(0,t-tf),impactElapsed=u*0.15; // 충돌 구간은 관찰을 위해 0.15배속
+ const smooth=q=>q-Math.sin(2*Math.PI*q)/(2*Math.PI);
+ const peakNet=c=>2*J/c.tau,peakContact=c=>peakNet(c)+m*g;
+ // 위쪽: 동일 높이에서 계란 두 개의 동시 낙하
+ ctx.fillStyle='#19324b';ctx.fillRect(20,20,860,258);
+ for(const c of cases){
+   text(c.name,c.x-35,47,'#f1f7ff',21);
+   const top=83,ground=245,half=70;
+   line([[c.x-half,top],[c.x-half,ground]],'#8cb2ca55',1,[4,5]);
+   const progress=Math.min(1,(0.5*g*Math.min(t,tf)**2)/H);
+   const contact=Math.max(0,Math.min(1,impactElapsed/c.tau));
+   const ypos=top+(ground-top-17)*progress+(t>=tf?Math.min(12,contact*12):0);
+   if(c.name==='방석'){
+     ctx.fillStyle='#89d9bd';ctx.beginPath();ctx.roundRect(c.x-83,ground-9,166,25,12);ctx.fill();
+     ctx.fillStyle='#c0f1dc';ctx.beginPath();ctx.roundRect(c.x-78,ground-8,156,Math.max(10,24-contact*12),9);ctx.fill();
+   }else{
+     ctx.fillStyle='#8e9aa8';ctx.fillRect(c.x-85,ground-1,170,19);
+     ctx.fillStyle='#b6c2ce';ctx.fillRect(c.x-85,ground-1,170,4);
+   }
+   const broken=c.name==='시멘트'&&peakContact(c)>vals.breakForce&&t>=tf+0.025;
+   if(broken){
+     ctx.fillStyle='#fff4d6';ctx.beginPath();ctx.ellipse(c.x,ground-8,30,8,0,0,Math.PI*2);ctx.fill();
+     ctx.fillStyle='#f9bd53';ctx.beginPath();ctx.ellipse(c.x+6,ground-9,12,5,0,0,Math.PI*2);ctx.fill();
+     ctx.strokeStyle='#fef4e7';ctx.lineWidth=3;
+     for(let i=-1;i<=1;i++){ctx.beginPath();ctx.moveTo(c.x+i*13-8,ground-13);ctx.lineTo(c.x+i*13-2,ground-24);ctx.lineTo(c.x+i*13+7,ground-18);ctx.stroke()}
+   }else{
+     ctx.fillStyle='#fff7e9';ctx.beginPath();ctx.ellipse(c.x,ypos,17,22-Math.min(5,contact*5),0,0,Math.PI*2);ctx.fill();
+     ctx.strokeStyle='#cdb89f';ctx.lineWidth=1.8;ctx.stroke();
+     ctx.fillStyle='#735e58';ctx.beginPath();ctx.arc(c.x-6,ypos-2,2,0,Math.PI*2);ctx.arc(c.x+6,ypos-2,2,0,Math.PI*2);ctx.fill();
+     if(c.name==='시멘트'&&contact>0.3){ctx.strokeStyle='#d99877';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(c.x,ypos-14);ctx.lineTo(c.x+5,ypos-4);ctx.lineTo(c.x,ypos+3);ctx.stroke()}
+   }
+   const q=Math.min(1,impactElapsed/c.tau),delta=J*smooth(q),F=t>=tf&&impactElapsed<=c.tau?J/c.tau*(1-Math.cos(2*Math.PI*q)):0;
+   text(`충돌 시간 ${c.tau.toFixed(3)} s`,c.x-84,70,'#d9e7f6',12);
+   text(t<tf?'낙하 중':impactElapsed<c.tau?'충돌 중 (슬로 모션)':broken?'🥚 계란 파손':'충돌 후 정지',c.x-83,270,c.color,13);
+   c.delta=delta;c.force=F;c.peak=peakContact(c);c.q=q;
+ }
+ text('같은 높이 · 같은 질량 · 같은 충돌 직전 속력',230,19,'#d4e8fa',13);
+ // 아래: 충돌 시작을 0초로 하는 실제 시간축 Δp(t), F_net(t)
+ function graph(x,y,w,h,title,ymax,unit,fn){
+   text(title,x,y-10,'#e7f5ff',15);
+   ctx.fillStyle='#142d45';ctx.fillRect(x,y,w,h);
+   for(let k=0;k<=4;k++){
+     const yy=y+h-k*h/4;line([[x,yy],[x+w,yy]],'#a8c5df33',1,[3,4]);
+   }
+   text('0',x+3,y+h+14,'#d6e6f6',10);text(unit,x+4,y+13,'#d6e6f6',10);
+   for(const c of cases){
+     const pts=[];
+     for(let j=0;j<=120;j++){const time=j/120*Math.max(...cases.map(z=>z.tau)),q=Math.min(1,time/c.tau),val=fn(c,q);pts.push([x+w*j/120,y+h-h*val/ymax]);}
+     line(pts,c.color,2.8);
+     const val=fn(c,c.q);circle(x+w*Math.min(impactElapsed,Math.max(...cases.map(z=>z.tau)))/Math.max(...cases.map(z=>z.tau)),y+h-h*val/ymax,4,c.color);
+   }
+   text('충돌 시작',x,y+h+27,'#d6e6f6',11);
+   text(`${Math.max(...cases.map(z=>z.tau)).toFixed(2)} s`,x+w,y+h+27,'#d6e6f6',11,'right');
+ }
+ // 동일한 실제 시간축에서 비교. 충돌이 끝난 뒤 순힘은 0, 운동량 변화는 일정.
+ graph(45,322,380,124,'① 운동량 변화량 Δp (위쪽 +)',J*1.13,`${J.toFixed(3)} kg·m/s`,(c,q)=>J*smooth(q));
+ const fmax=Math.max(...cases.map(c=>peakNet(c)))*1.15;
+ graph(475,322,380,124,'② 순힘–시간 그래프 (F = dp/dt)',fmax,`${fmax.toFixed(1)} N`,(c,q)=>J/c.tau*(1-Math.cos(2*Math.PI*q)));
+ text('● 방석',48,491,'#70d9a5',13);text('● 시멘트',140,491,'#ff9a9d',13);
+ const note='※ 그래프의 가로축은 충돌 시작 후 실제 시간(s)입니다. 두 순힘 그래프의 면적은 각각 동일한 충격량입니다.';
+ $('#readout').innerHTML=`<b>충돌 직전 속력:</b> ${v0.toFixed(2)} m/s<br><b>충돌 전 운동량:</b> −${J.toFixed(3)} kg·m/s (위쪽 +)<br><b>각 계란의 운동량 변화:</b> +${J.toFixed(3)} kg·m/s<br><b>충격량:</b> +${J.toFixed(3)} N·s (순힘 기준)<br><b>방석 최대 접촉력:</b> ${cases[0].peak.toFixed(1)} N<br><b>시멘트 최대 접촉력:</b> ${cases[1].peak.toFixed(1)} N<br><b>최대 접촉력 비:</b> ${(cases[1].peak/cases[0].peak).toFixed(1)}배<br><b>파손 판정:</b> ${cases[1].peak>vals.breakForce?'시멘트 계란 파손':'시멘트 계란 유지'}<br><span style="font-size:11px">${note}</span>`;
+}
+
+function draw(){if(mode==='history')return;background();({projectile,reflection,pendulum,superposition,induction,spring,water,light,transistor,standing,aircolumn,freefall,impact})[mode]()}function animate(stamp){let dt=Math.min((stamp-last)/1000,.05);last=stamp;if($('#modal').classList.contains('show')){if(playing)t+=dt;draw()}requestAnimationFrame(animate)}requestAnimationFrame(animate);document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openSim(b.dataset.open));$('#close').onclick=()=>{stopTone();$('#modal').classList.remove('show')};$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'){stopTone();$('#modal').classList.remove('show')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){stopTone();$('#modal').classList.remove('show')}});$('#play').onclick=()=>{playing=!playing;$('#play').textContent=playing?'⏸ 일시정지':'▶ 재생'};$('#reset').onclick=()=>{stopTone();t=0;magnetX=330;magnetVelocity=0;magnetDragging=false;window.inductionHistory=[];if(mode==='freefall')renderFreefallList();playing=true;$('#play').textContent='⏸ 일시정지';draw()};// Pointer Events work with mouse, stylus, and touch. Dragging is available only while paused.
+function magnetPointerPos(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+canvas.addEventListener('pointerdown',e=>{if(mode!=='induction'||playing)return;const p=magnetPointerPos(e);if(p.x>=magnetX-85&&p.x<=magnetX+85&&p.y>=145&&p.y<=215){magnetDragging=true;magnetLastX=magnetX;magnetLastTime=performance.now();magnetVelocity=0;canvas.setPointerCapture(e.pointerId);e.preventDefault()}});
+canvas.addEventListener('pointermove',e=>{if(mode!=='induction'||playing||!magnetDragging)return;const p=magnetPointerPos(e);const now=performance.now(),dt=Math.max((now-magnetLastTime)/1000,0.008);magnetX=Math.max(150,Math.min(465,p.x));magnetVelocity=(magnetX-magnetLastX)/dt;magnetLastX=magnetX;magnetLastTime=now;magnetManualUntil=now+100;draw();e.preventDefault()});
+function releaseMagnet(e){if(!magnetDragging)return;magnetDragging=false;magnetVelocity=0;magnetManualUntil=0;draw()}
+canvas.addEventListener('pointerup',releaseMagnet);canvas.addEventListener('pointercancel',releaseMagnet);canvas.addEventListener('lostpointercapture',releaseMagnet);
+canvas.style.touchAction='none';
+document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hidden',b.dataset.filter!=='all'&&c.dataset.cat!==b.dataset.filter))});
+</script></body></html>
